@@ -1,0 +1,139 @@
+/* =========================================================
+   Datos del portafolio. Editá acá los textos e imágenes:
+   la home y las páginas de cada proyecto se arman solas.
+   "[...]" = dato a completar.
+   proceso: [título, texto, [imágenes/videos o texto de placeholder], modo]
+     modo: "ancho" (imágenes a todo el ancho) · "grilla" (muchas chicas) · "paleta"
+   ========================================================= */
+const CONTACTO = {
+  mail: "fred17cedeno@gmail.com",
+  telefono: "+5491133702882",
+  whatsapp: "https://wa.me/5491133702882",
+  instagram: "@fredd.designs",
+  instagramUrl: "https://instagram.com/fredd.designs",
+  behance: "https://www.behance.net/fredfrcedeno",
+  linkedin: "https://www.linkedin.com/in/fred-cede%C3%B1o",
+  linkedinNombre: "Fred Cedeño",
+  cv: "#"         // [completar: ruta del PDF, ej. "assets/cv-fred.pdf"]
+};
+
+const CATEDRA = "Diseño Gráfico III · Cátedra Belluccia · FADU, UBA · 2026";
+const R = "assets/proyectos/";
+
+const PROYECTOS = [
+  {
+    id: "bombon-gala",
+    portadas: [[R + "bombon-gala-portada.webp", "center 72%"], [R + "bombon-pack-pistacho.webp", "center"], [R + "bombon-pack-lavanda.webp", "center"], [R + "bombon-afiche.webp", "center 30%"]],
+    nombre: "Bombón Gala",
+    categoria: "PACKAGING",
+    titulo: "Diseño de Packaging para<br>góndola de supermercado",
+    catedra: CATEDRA,
+    imagen: R + "bombon-gala-portada.webp", posicion: "center 72%",
+    resumen: "Packaging premium para un bombón helado con ingredientes de los valles de Serbia: una experiencia sensorial que se destaca en góndola.",
+    ficha: { Rol: "Diseño de marca y packaging", Tipo: "Proyecto individual", Herramientas: "Illustrator · Photoshop" },
+    desafio: "Diseñar el envase de un producto nuevo de categoría premium que tiene que diferenciarse en la góndola de la cadena de frío frente a otros de su misma categoría. Un gusto premium para adultos, que justifique su lugar en el sector gourmet.",
+    solucion: "Un producto con historia: ingredientes recolectados en los valles de Serbia, ilustraciones de su arquitectura junto al bombón y una paleta cálida que transmite tradición y cercanía. No se vende solo un bombón: se vende una experiencia sensorial.",
+    paleta: [["Marfil", "#F3EAD8"], ["Bordó", "#6B1E2E"], ["Frambuesa", "#D9476A"], ["Dorado", "#C9A04A"], ["Chocolate", "#4A2C22"], ["Pistacho", "#9DB96A"], ["Lavanda", "#B7A3D6"]],
+    proceso: [
+      ["Logo y parámetros marcarios", "Un logotipo con serifa clásica que transmite tradición y exclusividad. [Completar: tipografía, construcción, versiones y usos del logo.]", [R + "bombon-logo.svg", "Versiones del logo / grilla de construcción"]],
+      ["Paleta de color", "Fondo marfil para la calidez, bordó para la marca y el chocolate amargo, frambuesa para el sabor, dorado y ocre para lo premium y la tradición, y un color propio por variedad.", [], "paleta"],
+      ["Los tres productos", "Rosa y frambuesa como sabor principal; pistacho y lavanda con miel como variantes. Misma estructura, un color e ilustración por sabor para reconocerlos al instante.", [R + "bombon-pack-frambuesa.webp", R + "bombon-pack-pistacho.webp", R + "bombon-pack-lavanda.webp"]],
+      ["Información en el envase", "Frente con marca, sabor e ilustración; laterales y dorso con ingredientes, información nutricional, sellos obligatorios, el ritual de degustación y la línea de tiempo de la marca. [Completar detalle.]", [R + "bombon-pack-frambuesa.webp"], "ancho"],
+      ["En góndola", "Pensado para la góndola de frío del sector gourmet del supermercado, donde compite por la mirada con otras marcas premium.", [R + "bombon-afiche.webp", "Foto del pack en góndola / maqueta"]]
+    ]
+  },
+  {
+    id: "raiz",
+    portadas: [[R + "raiz-portada.webp", "center top"], [R + "raiz-ui.webp", "center"], [R + "raiz-home.webp", "right center"]],
+    nombre: "Raíz",
+    categoria: "DISEÑO WEB",
+    titulo: "Diseño Web para una academia de<br>restauración de muebles",
+    catedra: CATEDRA,
+    imagen: R + "raiz-portada.webp", posicion: "center top",
+    resumen: "Web para una academia de restauración integral de muebles: el contraste entre la pieza antigua y una intervención fresca y moderna.",
+    ficha: { Rol: "Diseño y maquetación web", Tipo: "[individual / grupal]", Herramientas: "Figma · HTML · CSS" },
+    enlaces: [["Ver la web", "https://fred-fcp.github.io/Tp2-Web/"]],
+    desafio: "La restauración de piezas históricas hoy pide un enfoque moderno. El cliente quería dejar atrás la imagen del taller de los 90, lleno de polvo y barnices oscuros, con una web fresca que comunique la nueva vida de los muebles.",
+    solucion: "Una interfaz oscura y elegante donde el mueble antiguo convive con acentos vibrantes y tipografía contemporánea. La página de detalle explica el Servicio de Restauración Integral: diagnóstico, reparación estructural y rediseño estético.",
+    proceso: [
+      ["Home: “Explorar para restaurar”", "La portada presenta la academia con el mueble como protagonista y dos accesos claros: explorar el atlas o ver los cursos.", [R + "raiz-home.webp"], "ancho"],
+      ["El Atlas y la librería de UI", "Un sistema de componentes propio que da forma a todo el sitio: tipografías, colores, botones y tarjetas.", [R + "raiz-ui.webp"], "ancho"],
+      ["Cápsulas y cursos", "[Completar: qué muestra esta sección.]", ["Captura de cápsulas", "Captura de cursos"]],
+      ["Restauración integral", "Página de detalle con las tres etapas del servicio: diagnóstico, reparación estructural y rediseño estético.", ["Captura de la página de restauración integral"]],
+      ["Versión mobile", "El mismo lenguaje adaptado a pantallas chicas.", [R + "raiz-mobile.webp", "Otra captura mobile"]]
+    ]
+  },
+  {
+    id: "jardin-botanico",
+    portadas: [[R + "jardin-botanico-portada.webp", "center 40%"], [R + "jardin-07.webp", "center"], [R + "jardin-12.webp", "center"], [R + "jardin-00.webp", "center"]],
+    nombre: "Jardín Botánico",
+    categoria: "UX / UI",
+    titulo: "Diseño de aplicación para el<br>Jardín Botánico de Bs.Aires",
+    catedra: CATEDRA,
+    imagen: R + "jardin-botanico-portada.webp", posicion: "center 40%",
+    resumen: "App Botánico Thays: la información del Jardín estaba fragmentada en varios canales. Diseñamos una app para encontrar todo más rápido y no perderse ninguna actividad.",
+    ficha: { Rol: "[tu rol en el equipo]", Tipo: "Proyecto grupal · Estudio Prisma", Herramientas: "Figma" },
+    enlaces: [["Ver prototipo en Figma", "https://www.figma.com/proto/2O6lolY9m0q0211ESafpvH/Prototipado-TP-UX-UI?node-id=1505-5427&starting-point-node-id=514%3A626"]],
+    desafio: "Los usuarios necesitan acceder de forma rápida y sencilla a la información del Jardín Botánico, pero esa información se encuentra fragmentada en distintos canales.",
+    solucion: "Una app que centraliza mapa, recorridos, agenda y fichas de las plantas, con una capa lúdica de figuritas coleccionables para que la visita sea una experiencia. El diferencial: reducir el tiempo de búsqueda y la pérdida de actividades.",
+    proceso: [
+      ["Investigación", "Dónde buscan la información los visitantes y quiénes visitan el jardín.", [R + "jardin-03.webp", R + "jardin-04.webp"]],
+      ["User personas y necesidades", "Tres perfiles y cuatro necesidades encontradas: orientarse, información rápida, actividades y actividades lúdicas.", [R + "jardin-05.webp", R + "jardin-06.webp"]],
+      ["Mapa y recorridos", "Accedé fácil, encontrá tus puntos de interés y recorré sin perderte.", [R + "jardin-08.webp", R + "jardin-09.webp", R + "jardin-10.webp"]],
+      ["Experiencia lúdica", "Figuritas coleccionables de las especies del jardín para incentivar la exploración.", [R + "jardin-11.webp", R + "jardin-12.webp"]],
+      ["Floración, agenda y extras", "Qué florece este mes, la agenda de actividades y beneficios con check-in.", [R + "jardin-13.webp", R + "jardin-14.webp", R + "jardin-15.webp"]]
+    ]
+  },
+  {
+    id: "cruce-urbano",
+    portadas: [[R + "cruce-urbano-portada.webp", "center 35%"], [R + "cruce-photo-op.webp", "center 40%"], [R + "cruce-colectivo.webp", "center"], [R + "cruce-merch.webp", "center 45%"], [R + "cruce-mupi.webp", "center 40%"]],
+    nombre: "Cruce Urbano",
+    categoria: "SISTEMA DE IDENTIDAD",
+    titulo: "Diseño de sistema gráfico<br>para evento efímero",
+    catedra: CATEDRA,
+    imagen: R + "cruce-urbano-portada.webp", posicion: "center 35%",
+    resumen: "Identidad audaz y callejera para un torneo de básquet 3x3, skate y fútbol urbano en Villa Crespo, del 14 al 16 de noviembre.",
+    ficha: { Rol: "Identidad y sistema gráfico", Tipo: "[individual / grupal]", Herramientas: "Illustrator · Photoshop · After Effects" },
+    nota: "Proyecto académico. Las marcas sponsor (Nike, Gatorade, Rexona, Quilmes) forman parte de la consigna.",
+    desafio: "Crear un sistema de identificación y comunicación para un torneo de deportes urbanos que celebra la cultura barrial, con fuerte presencia callejera, aplicado a canchas, indumentaria y señalética, y que promueva la participación en medios físicos y digitales.",
+    solucion: "Un sistema con ilustraciones propias, color saturado y tipografía de impacto, que se lleva de la calle a las redes: logo animado, afiches, vía pública, merch y una photo opportunity para que el público sea parte del evento.",
+    proceso: [
+      ["Logo animado", "La marca en movimiento para redes y pantallas.", [R + "cruce-logo-animado.mp4", R + "cruce-key-visual.webp"]],
+      ["Ilustraciones", "Personajes y elementos que dan vida al sistema.", [R + "cruce-ilustracion.webp", R + "cruce-patineta.webp"]],
+      ["Afiche y aficheta", "El afiche principal y la aficheta con toda la información del torneo: deportes, fechas, sedes y cronograma.", [R + "cruce-afiche.webp", R + "cruce-cronograma.webp"]],
+      ["Redes sociales", "Posteos para anunciar el torneo, las disciplinas y las actividades.", [2, 3, 4, 5, 6, 7, 8, 9].map(n => R + "cruce-redes-0" + n + ".webp"), "grilla"],
+      ["Vía pública", "Mupi, colectivo y valla: el sistema en la calle.", [R + "cruce-mupi.webp", R + "cruce-colectivo.webp", R + "cruce-valla.webp"]],
+      ["Merch y photo opportunity", "Indumentaria y objetos del evento, y un espacio para la foto.", [R + "cruce-merch.webp", R + "cruce-photo-op.webp"]],
+      ["Web y digital", "Landing del torneo e Instagram.", [R + "cruce-web.webp", R + "cruce-instagram.webp"]]
+    ]
+  },
+  {
+    id: "bookzine",
+    nombre: "Bookzine",
+    categoria: "EDITORIAL",
+    titulo: "Diseño editorial<br>Bookzine",
+    catedra: "FADU, UBA · 2026",
+    resumen: "[Completar: de qué se trata el Bookzine.]",
+    ficha: { Rol: "Diseño editorial", Tipo: "[individual / grupal]", Herramientas: "InDesign" },
+    desafio: "[Completar.]",
+    solucion: "[Completar.]",
+    proceso: [["Piezas", "[Completar.]", ["Tapa", "Páginas interiores"]]]
+  }
+];
+
+/* Carpeta de proyectos (home): solapa, colores e imágenes de cada una, tal como en Figma */
+const CARPETA = [
+  { id: "bombon-gala", solapa: "PACKAGING", color: "#EB671B", panel: "#FF7800", imgs: ["bombon-pack-pistacho", "bombon-afiche", "bombon-pack-lavanda"] },
+  { id: "raiz", solapa: "WEB", color: "#FFDD00", panel: "#FFDD00", imgs: ["raiz-home", "raiz-ui", "raiz-mobile"] },
+  { id: "jardin-botanico", solapa: "UX / UI", color: "#15CDE2", panel: "#15CDE2", imgs: ["jardin-13", "jardin-07", "jardin-12"] },
+  { id: "cruce-urbano", solapa: "SISTEMA GRÁFICO", color: "#B096FF", panel: "#B096FF", imgs: ["cruce-afiche", "cruce-valla", "cruce-photo-op"] }
+];
+
+/* Home · sección Proyectos (Figma Page 1). alto = alto del bloque; top = posición del título y "ver más" dentro del bloque */
+const HOME_PROYECTOS = [
+  { id: "bombon-gala", solapa: "PACKAGING", titulo: "Diseño de Packaging para góndola de supermercado", ancho: 390, alto: 741, top: 588, fondo: "#D9D9D9", boton: "naranja" },
+  { id: "raiz", solapa: "WEB", titulo: "Diseño Web para una academia de restauración de muebles", ancho: 461, alto: 730, top: 563, fondo: "#D9D9D9", boton: "naranja" },
+  { id: "jardin-botanico", solapa: "UX / UI", titulo: "Diseño de aplicación para el Jardín Botánico de Bs.Aires", ancho: 508, alto: 736, top: 597, fondo: "#D9D9D9", boton: "naranja" },
+  { id: "cruce-urbano", solapa: "SISTEMA GRÁFICO", titulo: "Diseño de sistema gráfico para evento efímero", ancho: 447, alto: 658, top: 509, fondo: "#FF7800", boton: "negro" },
+  { id: "bookzine", alto: 658, fondo: "#D9D9D9" }   // bloque vacío (placeholder) como en Figma
+];

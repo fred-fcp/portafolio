@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portafolio · Fred · Diseñador gráfico</title>
+  <meta name="description" content="Portafolio de Fred, diseñador gráfico en Buenos Aires.">
+  <link rel="icon" href="assets/figma/logo.svg">
+
+  <!-- BOOTSTRAP: pegar acá el CSS cuando esté la carpeta (ej. <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">) -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500&family=Roboto:wght@400;500;600;700&family=Spline+Sans+Mono:wght@500;600;700&display=swap">
+  <link rel="preload" href="assets/fonts/ADELIA.otf" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="css/estilos.css?v=19">
+  <!-- Animación: GSAP + ScrollTrigger y scroll suave con Lenis -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+</head>
+<body>
+  <!-- Loader: el logo se arma pieza por pieza (stop motion) -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <svg class="loader__logo" viewBox="0 0 56 50" width="112" height="100">
+      <path class="pieza pieza--1" style="--k:0" d="M56.0002 0L55.1153 4.73606L54.9968 5.37204C54.9463 5.5776 54.8801 5.78317 54.8017 5.99034C53.9796 8.13112 51.8928 9.69536 49.691 10.0214H32.9567L32.948 10.0631H22.3625L22.3695 10.0214H17.548C17.4574 10.0214 17.3668 10.0182 17.2762 10.015C17.0951 10.0085 16.9139 10.0101 16.7327 10.0214C14.3516 10.1643 12.0053 11.8008 11.1204 14.1054C10.0718 16.834 11.474 19.4662 14.2523 19.9833C14.3835 20.008 14.5153 20.0272 14.6477 20.0411C14.9386 20.0733 15.2312 20.0813 15.5239 20.0652C15.7573 20.0524 15.989 20.0411 16.2224 20.0411H17.8598L16.0012 30.0625H12.1255C11.845 30.0625 11.5628 30.0497 11.2824 30.024C11.0025 29.9983 10.7244 29.9597 10.448 29.9083C9.65371 29.7606 8.89773 29.555 8.18181 29.2981C3.85148 27.7403 0.989553 24.2697 0.21267 20.0411C-0.0451292 18.6343 -0.0729994 17.1439 0.153446 15.6118L0.362473 14.4892V14.4828C0.532017 13.7451 0.759624 13.0016 1.04529 12.2521C1.34025 11.4823 1.68805 10.7387 2.08869 10.0214C4.52907 5.63221 8.78799 2.30138 13.505 0.812631C13.5904 0.786935 13.6775 0.759633 13.7646 0.733937C15.4228 0.23608 17.1613 0 18.9066 0L56.0002 0Z" fill="#EB671B"/>
+      <path class="pieza pieza--2" style="--k:1" d="M32.5092 12.4143L32.2096 14.0235L31.8142 16.1354L31.0843 20.0412H31.0913L29.2309 30.0625H29.2118L27.3392 40.0839L26.4335 44.9404L26.3725 45.2568C26.3168 45.5121 26.2401 45.7723 26.1408 46.0309C25.2734 48.2889 23.0002 49.9061 20.6678 50.1053H14.8813L15.787 45.2552L15.8497 44.9244L16.7538 40.0839L18.6263 30.0625L21.3628 15.4127C21.4279 15.1664 21.4731 14.9229 21.4987 14.682L21.9237 12.4143H32.5092Z" fill="#EB671B"/>
+      <path class="pieza pieza--3" style="--k:2" d="M41.6698 20.0411L40.8058 24.6744L40.6612 25.4421C40.6142 25.6236 40.5532 25.8066 40.4835 25.9897C39.6161 28.2477 37.3429 29.865 35.0123 30.0625H31.8176L33.678 20.0411H41.6698Z" fill="#EB671B"/>
+      <path class="pieza pieza--4" style="--k:3" d="M21.605 31.5336L25.8691 31.6107C26.3168 31.6187 26.6495 31.9929 26.5711 32.3976L25.843 36.1701H25.8325L24.6916 42.0448L24.1411 44.8922L24.1046 45.0769C24.0715 45.2279 24.0262 45.3788 23.9687 45.5298C23.9501 45.5769 23.931 45.624 23.9112 45.6711C23.3312 47.0314 21.8593 47.889 20.2724 47.8601L17.8216 47.8151L18.3738 44.9725L18.4121 44.7782L18.9625 41.9404L20.1017 36.0657L20.8751 32.0845C20.9378 31.7601 21.2479 31.5272 21.605 31.5336Z" fill="#F8B02D"/>
+      <path class="pieza pieza--5" style="--k:4" d="M26.3081 28.4485C26.7888 28.4581 27.1476 28.8628 27.0605 29.2997L26.9386 29.9164H26.9421C26.8724 30.2649 26.5397 30.5154 26.1565 30.5074L22.0282 30.4319C21.5475 30.4239 21.1886 30.0192 21.2757 29.5823L21.3994 28.964C21.4673 28.6171 21.8 28.3666 22.1833 28.373L26.3081 28.4485Z" fill="#F8B02D"/>
+      <path class="pieza pieza--6" style="--k:5" d="M27.1773 25.32C27.503 25.3265 27.7451 25.6011 27.6876 25.8966L27.618 26.2467L27.5134 26.7767C27.4664 27.0127 27.2417 27.1814 26.9804 27.1782L22.3453 27.093C22.0195 27.0866 21.7757 26.812 21.8349 26.5165L22.0108 25.6364C22.0578 25.4003 22.2826 25.2317 22.5421 25.2365L27.1773 25.32Z" fill="#F8B02D"/>
+    </svg>
+  </div>
+  <script>
+    document.documentElement.classList.add("cargando");
+    window.loaderListo = new Promise(fin => {
+      const t0 = performance.now();
+      const cerrar = () => setTimeout(() => {
+        const l = document.getElementById("loader");
+        l.classList.add("loader--sale");
+        document.documentElement.classList.remove("cargando");
+        setTimeout(() => { l.remove(); }, 700);
+        fin();
+      }, Math.max(0, 1500 - (performance.now() - t0)));
+      if (document.readyState === "complete") cerrar(); else addEventListener("load", cerrar);
+    });
+  </script>
+  <div id="cabecera"></div>
+
+  <main>
+    <!-- HERO -->
+    <section class="contenedor hero" id="inicio">
+      <h1 class="hero__titulo" aria-label="Portafolio"></h1>
+      <!-- Collage armado por capas (desde Portafolio me.psd) para animarlo -->
+      <div class="hero__composicion collage" role="img" aria-label="Retrato de Fred en collage">
+        <img class="capa capa--circulo"  src="assets/hero/circulo.webp"  alt="" style="left:48.25%;top:28.84%;width:51.75%">
+        <img class="capa capa--foto"     src="assets/hero/foto.webp"     alt="" style="left:12.05%;top:0;width:72.52%">
+        <img class="capa capa--ojo"      src="assets/hero/ojo.webp"      alt="" style="left:16.02%;top:23.03%;width:28.01%">
+        <img class="capa capa--mancha"   src="assets/hero/mancha.webp"   alt="" style="left:0;top:44.63%;width:89.73%">
+        <img class="capa capa--textura"  src="assets/hero/textura.webp"  alt="" style="left:34.24%;top:10.39%;width:60.24%">
+        <img class="capa capa--estrella" src="assets/hero/estrella.webp" alt="" style="left:63.92%;top:58.87%;width:32.28%">
+        <img class="capa capa--monito"   src="assets/hero/monito.webp"   alt="" style="left:65.76%;top:56.85%;width:25.04%">
+      </div>
+      <p class="hero__sub">DISEÑADOR GRÁFICO</p>
+      <p class="hero__texto">Soy Fred, tengo 23 años, ubicado en Buenos aires, Argentina. Estudiante del último año de carrera en FADU, UBA.</p>
+      <div class="hero__acciones">
+        <a class="boton boton--naranja" href="#sobre-mi">Sobre mí</a>
+        <a class="boton" href="#contacto">Escribime</a>
+      </div>
+    </section>
+
+    <!-- PROYECTOS -->
+    <section class="proyectos" id="proyectos">
+      <div class="contenedor proyectos__cab">
+        <h2 class="titulo-mono">PROYECTOS</h2>
+      </div>
+      <!-- Filtro de proyectos: queda fijo arriba mientras se recorren los proyectos -->
+      <div class="barra-proyectos">
+        <nav class="contenedor categorias" id="categorias" aria-label="Ir a un proyecto"></nav>
+      </div>
+      <div id="bloques"></div>
+    </section>
+
+    <!-- SOBRE MÍ -->
+    <section class="sobre" id="sobre-mi">
+      <div class="contenedor">
+        <div class="sobre__fila">
+          <span class="sobre__circulo"></span>
+          <img class="sobre__foto" src="assets/figma/sobre-foto.webp" alt="Foto de Fred" width="336" height="446">
+          <div class="sobre__texto revelar">
+            <h2 class="titulo-mono">SOBRE MI</h2>
+            <p>Tengo 23 años y soy diseñador gráfico en Buenos Aires. <b>Me encanta crear universos visuales</b>: sistemas con identidad propia que conectan con la gente para la que fueron pensados.<br>Empecé a dar clases como docente auxiliar en la cátedra Wainhaus, Nivel I de  Morfología. <b>Enseñar me cambió la forma de diseñar:</b> cada clase aprendo tanto como enseño, y explicar una decisión me obliga a entenderla de verdad.<br>Hoy busco sumarme a un equipo donde seguir creciendo, y trabajar con marcas que quieran contar algo distinto.</p>
+          </div>
+        </div>
+
+        <div class="datos">
+          <div class="col-con revelar" id="contacto">
+            <h3>Contacto</h3>
+            <div class="contacto-lista" id="contacto-lista"></div>
+          </div>
+          <div class="col-exp revelar">
+            <h3>Experiencia</h3>
+            <ul>
+              <li><span class="medium">Morfología, Cátedra Wainhaus Nivel I </span> Docente auxiliar /  - 2026 actualidad</li>
+              <li><strong>Diseñador gráfico</strong> autónomo - 2024 - actualidad</li>
+            </ul>
+          </div>
+          <div class="col-edu revelar">
+            <h3>Educación</h3>
+            <ul><li>Estudiante del ultimo año de carrera  en la facultad de Arquitectura, Diseño y Urbanismo - <strong>FADU, UBA.</strong><br>2022 - actualidad</li></ul>
+          </div>
+          <div class="col-idi revelar">
+            <h3>Idiomas</h3>
+            <ul><li>Inglés nivel Intermedio</li></ul>
+          </div>
+          <div class="col-apps revelar">
+            <h3>Aplicaciones</h3>
+            <div class="apps">
+              <img src="assets/figma/app-figma.svg" alt="Figma" title="Figma">
+              <img src="assets/figma/app-premiere-pro.svg" alt="Premiere Pro" title="Premiere Pro">
+              <img src="assets/figma/app-creative-cloud.svg" alt="Creative Cloud" title="Creative Cloud">
+              <img src="assets/figma/app-photoshop.svg" alt="Photoshop" title="Photoshop">
+              <img src="assets/figma/app-illustrator.svg" alt="Illustrator" title="Illustrator">
+              <img src="assets/figma/app-indesign.svg" alt="InDesign" title="InDesign">
+              <img src="assets/figma/app-after-effects.svg" alt="After Effects" title="After Effects">
+              <img src="assets/figma/app-miro.svg" alt="Miro" title="Miro">
+              <img src="assets/figma/app-claude.svg" alt="Claude" title="Claude">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="pie"></div>
+  <div class="cortina" aria-hidden="true"><span></span></div>
+
+  <!-- BOOTSTRAP: pegar acá el JS (ej. <script src="bootstrap/js/bootstrap.bundle.min.js"></script>) -->
+  <script src="js/datos.js?v=19"></script>
+  <script src="js/main.js?v=19"></script>
+  <script src="js/animaciones.js?v=19" defer></script>
+</body>
+</html>
