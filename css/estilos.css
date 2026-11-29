@@ -220,7 +220,7 @@ h1, h2, h3, p, ul { margin: 0; }
   .datos { grid-template-columns: 1fr; padding-left: 28px; }
   .datos ul { width: auto !important; }
   .col-apps { grid-column: auto; }
-  .hero__titulo { font-size: 11.6vw; white-space: nowrap; }
+  .hero__titulo { font-size: 10.8vw; white-space: nowrap; }
   .apps img { width: 52px; height: 52px; }
   .pie__arriba, .resumen { grid-template-columns: 1fr; }
   .bloque__imgs { grid-template-columns: 1fr 1fr; }
