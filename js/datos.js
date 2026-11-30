@@ -23,6 +23,7 @@ const R = "assets/proyectos/";
 const PROYECTOS = [
   {
     id: "bombon-gala",
+    caja3d: { ruta: R + "caja3d/", medidas: [240, 160, 40] }, /* troquel: frente 240×160 mm, profundidad 40 mm */
     portadas: [[R + "bombon-gala-portada.webp", "center 72%"], [R + "bombon-pack-pistacho.webp", "center"], [R + "bombon-pack-lavanda.webp", "center"], [R + "bombon-afiche.webp", "center 30%"]],
     nombre: "Bombón Gala",
     categoria: "PACKAGING",

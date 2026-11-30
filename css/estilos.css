@@ -144,8 +144,7 @@ h1, h2, h3, p, ul { margin: 0; }
 
 /* ---------- Caso de estudio (mismo lenguaje que Page 1) ---------- */
 .caso__intro { padding-block: 40px 56px; display: grid; gap: 22px; }
-.volver { font: 500 16px var(--f-mono); text-decoration: none; }
-.volver:hover { color: var(--naranja); }
+.boton.volver { height: 48px; font-size: 16px; align-self: flex-start; justify-self: start; width: fit-content; }
 .caso__titulo { font: 700 clamp(40px, 6vw, 88px)/1.1 var(--f-mono); }
 .caso__rotulo { font: 500 16px var(--f-mono); color: var(--naranja); text-transform: uppercase; }
 .ficha { display: flex; flex-wrap: wrap; gap: 20px 64px; }
@@ -175,10 +174,6 @@ h1, h2, h3, p, ul { margin: 0; }
 .paleta i { width: 96px; height: 96px; border-radius: 50%; }
 .paleta small { font-family: var(--f-mono); }
 .distinto { border: 3px solid var(--negro); border-radius: 24px; padding: 40px; display: grid; gap: 12px; }
-.siguiente { display: grid; justify-items: center; gap: 10px; padding-block: 90px; text-decoration: none; background: var(--gris); }
-.siguiente small { font: 500 16px var(--f-mono); text-transform: uppercase; }
-.siguiente span { font: 700 clamp(36px, 6vw, 88px)/1.1 var(--f-mono); transition: color .3s; }
-.siguiente:hover span { color: var(--naranja); }
 
 /* ---------- Animaciones ---------- */
 @keyframes subir { to { opacity: 1; transform: none; } }
@@ -240,9 +235,9 @@ h1, h2, h3, p, ul { margin: 0; }
 .boton__capa--1 { background: var(--ambar, #F8B02D); }
 .boton__capa--2 { background: var(--blanco); }
 .boton__capa--3 { background: var(--naranja); }
-.boton__txt { position: relative; display: block; pointer-events: none; }
-.boton__txt-a, .boton__txt-b { display: block; }
-.boton__txt-b { position: absolute; inset: 0; opacity: 0; transform: translateY(70%); color: var(--blanco); }
+.boton__txt { position: relative; display: grid; justify-items: center; pointer-events: none; }
+.boton__txt-a, .boton__txt-b { display: block; grid-area: 1 / 1; }
+.boton__txt-b { opacity: 0; transform: translateY(70%); color: var(--blanco); }
 .boton:hover .boton__txt-a, .bloque-proyecto:hover .boton__txt-a { opacity: 0; transform: translateY(-70%); transition: transform 1.4s cubic-bezier(.19,1,.22,1), opacity .3s linear; }
 .boton:hover .boton__txt-b, .bloque-proyecto:hover .boton__txt-b { opacity: 1; transform: none; transition: transform 1.4s cubic-bezier(.19,1,.22,1), opacity 1.4s cubic-bezier(.19,1,.22,1); }
 .boton:hover .boton__capa, .bloque-proyecto:hover .boton__capa { transform: scale(1); transition: transform 1.3s cubic-bezier(.19,1,.22,1); }
@@ -364,3 +359,91 @@ body:not(.cab-oculta) .barra-proyectos { top: var(--alto-cab, 114px); }
 @keyframes piezaArriba { from { opacity: 0; transform: translateY(-60%); } }
 @keyframes latido { 50% { transform: scale(1.12) rotate(-4deg); } }
 @media (prefers-reduced-motion: reduce) { .loader { display: none; } }
+
+/* =========================================================
+   Bombón Gala — Figma Page 1 · Desktop - 2 (medidas en px de Figma × --u)
+   ========================================================= */
+.bg { overflow-x: clip; }
+.bg__lienzo { position: relative; width: calc(1440 * var(--u)); height: calc(6114 * var(--u)); margin: 0 auto; }
+.bg__el { position: absolute; left: calc(var(--x, 0) * var(--u)); top: calc(var(--y) * var(--u)); margin: 0; }
+.bg__el[style*="--w"] { width: calc(var(--w) * var(--u)); }
+img.bg__el, .bg__caja3d { height: calc(var(--h) * var(--u)); object-fit: contain; }
+.bg__t { margin: 0; font: 700 calc(50 * var(--u))/1.22 var(--f-mono); color: #000; white-space: nowrap; }
+.bg__p { margin: 0; font: 400 calc(21 * var(--u))/1.22 var(--f-texto); color: #000; }
+.bg__p b { font-weight: 700; color: var(--naranja); }
+.bg__p b.semi { font-weight: 600; }
+.bg__p .nar { color: var(--naranja); }
+.bg__apps { display: flex; align-items: flex-start; }
+.bg__apps img { width: calc(67 * var(--u)); height: calc(66 * var(--u)); margin-right: calc(13 * var(--u)); }
+.bg__apps .bg__gemini { width: calc(68 * var(--u)); height: calc(68 * var(--u)); margin: calc(4 * var(--u)) 0 0 calc(-4 * var(--u)); }
+.bg__bloque .bg__t { margin-bottom: calc(23 * var(--u)); }
+.bg__fila { display: flex; align-items: flex-start; gap: calc(13 * var(--u)); }
+.bg__fila .bg__t { text-align: right; }
+.bg__fila--var { gap: 0; }
+.bg__fila--var .bg__t { white-space: normal; text-align: left; margin-top: calc(-12 * var(--u)); }
+.bg__paleta, .bg__fotos { left: calc(720 * var(--u) - 50vw); width: 100vw; display: grid; }
+.bg__paleta { grid-template-columns: repeat(6, 1fr); height: calc(358 * var(--u)); }
+.bg__paleta div { padding: calc(37 * var(--u)) 0 0 calc(33 * var(--u)); font: 400 calc(21 * var(--u))/1.22 var(--f-texto); color: #000; }
+.bg__fotos { grid-template-columns: calc(50vw + 15 * var(--u)) 1fr; height: calc(660 * var(--u)); }
+.bg__fotos img { width: 100%; height: calc(660 * var(--u)); min-height: 0; object-fit: cover; display: block; }
+.bg__caja3d { cursor: grab; touch-action: pan-y; }
+.bg__caja3d:active { cursor: grabbing; }
+.bg__caja3d canvas { display: block; width: 100%; height: 100%; }
+
+/* Celular: todo en columna, mismo orden */
+@media (max-width: 900px) {
+  .bg__lienzo { width: auto; height: auto; padding: 24px 24px 0; display: flex; flex-direction: column; gap: 22px; }
+  .bg__el { position: static; }
+  .bg__el[style*="--w"], .bg__fila .bg__p, .bg__fila .bg__t { width: auto !important; }
+  img.bg__el, .bg__caja3d { width: 100%; height: auto; }
+  .bg__caja3d { aspect-ratio: 892 / 725; }
+  .bg__t { font-size: 34px; white-space: normal; }
+  .bg__p, .bg__paleta div { font-size: 17px; }
+  .bg__fila { flex-direction: column; gap: 12px; margin-top: 28px; }
+  .bg__fila .bg__t { text-align: left; margin: 0; }
+  .bg__apps img { width: 48px; height: 48px; margin-right: 10px; }
+  .bg__apps .bg__gemini { width: 50px; height: 50px; margin: 2px 0 0 -2px; }
+  .bg__logo { max-width: 320px; margin: 40px auto 0 !important; }
+  .bg__paleta, .bg__fotos { width: auto; margin-inline: -24px; }
+  .bg__paleta { grid-template-columns: repeat(2, 1fr); height: auto; margin-top: 28px; }
+  .bg__paleta div { height: 120px; padding: 16px; }
+  .bg__fotos { grid-template-columns: 1fr; height: auto; }
+  .bg__fotos img { height: auto; aspect-ratio: 705 / 660; }
+}
+
+/* Caja 3D: lienzo más grande que el lugar del mockup para que no se corte al girarla */
+.bg__el.bg__caja3d { margin: calc(-200 * var(--u)) 0 0 calc(-80 * var(--u)); width: calc(1052 * var(--u)); height: calc(1125 * var(--u)); }
+@media (max-width: 900px) { .bg__el.bg__caja3d { margin: 0 -24px !important; width: calc(100% + 48px); height: auto; aspect-ratio: 1; } }
+
+/* Paleta: se difumina hacia abajo y cada color se abre al pasar el mouse */
+.bg__paleta { display: flex; }
+.bg__paleta div { position: relative; flex: 1 1 0; background: var(--c); transition: flex-grow .5s var(--ease); }
+.bg__paleta div:hover { flex-grow: 1.3; }
+.bg__paleta small { display: block; margin-top: 6px; font: 500 calc(15 * var(--u))/1.2 var(--f-mono); opacity: 0; transform: translateY(8px); transition: opacity .35s, transform .35s var(--ease); }
+.bg__paleta div:hover small { opacity: .8; transform: none; }
+@media (max-width: 900px) { .bg__paleta { display: grid; } .bg__paleta small { font-size: 12px; opacity: .8; transform: none; } }
+
+/* Dieline: zoom al pasar el mouse */
+@media (max-width: 900px) { .bg__dieline { height: auto; } }
+
+/* Dieline: lupa + recuadro de zoom al lado (estilo tienda online) */
+.bg__dieline { cursor: crosshair; }
+.bg__dieline img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.bg__lupa { position: absolute; left: 0; top: 0; width: 150px; height: 150px; border: 1px solid rgba(20,18,16,.35); background: rgba(255,255,255,.35); pointer-events: none; opacity: 0; transition: opacity .2s; }
+.bg__zoom { position: fixed; z-index: 60; width: 460px; height: 460px; border-radius: 16px; background: #fff no-repeat; box-shadow: 0 18px 50px rgba(20,18,16,.25); border: 1px solid rgba(20,18,16,.12); pointer-events: none; opacity: 0; transform: scale(.96); transition: opacity .2s, transform .2s var(--ease); }
+.bg__dieline.zoom .bg__lupa, .bg__zoom.ver { opacity: 1; transform: none; }
+@media (max-width: 900px) { .bg__lupa, .bg__zoom { display: none; } }
+
+/* Siguiente proyecto — Figma Desktop - 2: texto 31 px a la derecha, mismo aire arriba y abajo */
+.siguiente-fila { width: calc(1440 * var(--u)); margin: 0 auto; padding: calc(64 * var(--u)) calc(212 * var(--u)) calc(64 * var(--u)) 0; box-sizing: border-box; text-align: right; }
+.siguiente { display: inline-flex; align-items: center; gap: calc(18 * var(--u)); font: 700 max(17px, calc(22 * var(--u)))/1.22 var(--f-mono); color: #000; text-decoration: none; transition: color .3s; }
+.siguiente svg { width: max(16px, calc(21 * var(--u))); height: auto; transition: transform .35s var(--ease); }
+.siguiente:hover { color: var(--naranja); }
+.siguiente:hover svg { transform: translateX(8px); }
+@media (max-width: 900px) { .siguiente-fila { width: auto; padding: 48px 24px; text-align: right; } .siguiente { gap: 16px; } }
+body.caso .pie { margin-top: 0; }
+.bg__logo svg, .bg__logo img { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* Fondos marfil por sección (Figma Desktop - 2) */
+.bg__fondo { position: absolute; top: calc(var(--y) * var(--u)); left: calc(720 * var(--u) - 50vw); width: 100vw; height: calc(var(--h) * var(--u)); background: #F3EAD8; }
+@media (max-width: 900px) { .bg__fondo { display: none; } }

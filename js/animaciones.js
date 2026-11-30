@@ -36,6 +36,10 @@
     if (url.pathname !== location.pathname || !url.hash) return;
     if (irA(url.hash)) { e.preventDefault(); history.replaceState(null, "", url.hash); }
   });
+  /* Botón "Volver arriba" del footer */
+  document.querySelectorAll("[data-arriba]").forEach(b => b.addEventListener("click", () => {
+    if (lenis) lenis.scrollTo(0, { duration: 1.4 }); else scrollTo({ top: 0, behavior: reducir ? "auto" : "smooth" });
+  }));
   if (location.hash) addEventListener("load", () => setTimeout(() => irA(location.hash), 80));
 
   /* ---------- Header: se esconde al bajar y vuelve al subir (no tapa las secciones) ---------- */
@@ -110,18 +114,46 @@
   /* ---------- Títulos (SplitText): letra por letra a saltos ---------- */
   if (window.SplitText) {
     gsap.registerPlugin(SplitText);
-    const conTitulos = document.querySelectorAll(".titulo-mono, .datos h3, .hero__sub, .caso__titulo, .resumen h3, .bloque h3");
+    const conTitulos = document.querySelectorAll(".titulo-mono, .datos h3, .hero__sub, .caso__titulo, .resumen h3, .bloque h3, .bg__t");
     conTitulos.forEach(t => t.closest(".revelar")?.classList.add("visible"));
     document.fonts.ready.then(() => {
       conTitulos.forEach(t => {
         const s = SplitText.create(t, { type: "chars", mask: "chars" });
         gsap.from(s.chars, {
           yPercent: 110, rotation: () => gsap.utils.random(-12, 12), duration: .45, ease: "steps(4)",
-          stagger: .025, scrollTrigger: { trigger: t, start: "top 88%" }
+          stagger: .025, scrollTrigger: { trigger: t, start: "top 88%", end: "bottom top", toggleActions: "restart none restart none" }
         });
       });
     });
   }
+
+  /* ---------- Imágenes: aparecen a saltos cada vez que entran en pantalla (bajando o subiendo) ---------- */
+  const repetir = { start: "top 92%", end: "bottom 8%", toggleActions: "restart none restart none" };
+  gsap.utils.toArray(".bg img.bg__el, .bg__apps img, .bg__dieline, .bg__fotos img, .media-alta, .bloque__imgs > *").forEach(el => {
+    gsap.fromTo(el, { autoAlpha: 0, y: 70, scale: .96 },
+      { autoAlpha: 1, y: 0, scale: 1, duration: 1.1, ease: "power3.out", scrollTrigger: { trigger: el, ...repetir } });
+  });
+
+  /* Logo Bombón Gala: se dibuja el contorno de cada letra y después se rellena */
+  document.querySelectorAll(".bg__logo[data-svg]").forEach(async caja => {
+    const txt = await fetch(caja.dataset.svg).then(r => r.text()).catch(() => null);
+    if (!txt) return;
+    caja.innerHTML = txt;
+    const svg = caja.querySelector("svg");
+    const fila = el => (el.getBBox().y > 90 ? 1 : 0), bx = el => el.getBBox().x;
+    const letras = [...svg.querySelectorAll("path, polygon")].sort((a, b) => fila(a) - fila(b) || bx(a) - bx(b));
+    const largo = el => el.getTotalLength ? el.getTotalLength() : 400;
+    gsap.timeline({ scrollTrigger: { trigger: caja, ...repetir } })
+      .fromTo(letras, { fillOpacity: 0, stroke: "#4c0b20", strokeWidth: .9, strokeDasharray: el => largo(el), strokeDashoffset: el => largo(el) },
+        { strokeDashoffset: 0, duration: .5, ease: "power1.inOut", stagger: .03 })
+      .to(letras, { fillOpacity: 1, duration: .3, ease: "power1.out", stagger: .025 }, "-=.25")
+      .to(letras, { strokeWidth: 0, duration: .2 }, "-=.15");
+  });
+  /* Bloques de proyectos de la home: se destapan de abajo hacia arriba */
+  gsap.utils.toArray(".bloque-proyecto").forEach(el => {
+    gsap.fromTo(el, { clipPath: "inset(18% 0% 0% 0%)", y: 50, autoAlpha: 0 },
+      { clipPath: "inset(0% 0% 0% 0%)", y: 0, autoAlpha: 1, duration: 1, ease: "power3.out", scrollTrigger: { trigger: el, ...repetir } });
+  });
 
   /* ---------- Línea de categorías que se dibuja ---------- */
   const cats = document.querySelector(".categorias");
@@ -130,7 +162,7 @@
   /* ---------- Sobre mí: círculo y foto aparecen como pop-up desde abajo ---------- */
   const circulo = document.querySelector(".sobre__circulo"), foto = document.querySelector(".sobre__foto");
   if (circulo && foto) {
-    gsap.timeline({ scrollTrigger: { trigger: ".sobre", start: "top 80%" }, defaults: { ease: "steps(6)" } })
+    gsap.timeline({ scrollTrigger: { trigger: ".sobre", start: "top 80%", end: "bottom top", toggleActions: "restart none restart none" }, defaults: { ease: "steps(6)" } })
       .from(circulo, { scale: .2, yPercent: 60, opacity: 0, duration: .35 })
       .from(foto, { yPercent: 45, opacity: 0, rotation: -6, duration: .4 }, "-=.2")
       .to(foto, { rotation: 1.5, duration: .12, ease: "steps(2)", yoyo: true, repeat: 3 });
