@@ -23,8 +23,9 @@ const R = "assets/proyectos/";
 const PROYECTOS = [
   {
     id: "bombon-gala",
-    caja3d: { ruta: R + "caja3d/", medidas: [240, 160, 40] }, /* troquel: frente 240×160 mm, profundidad 40 mm */
-    portadas: [[R + "bombon-gala-portada.webp", "center 72%"], [R + "bombon-pack-pistacho.webp", "center"], [R + "bombon-pack-lavanda.webp", "center"], [R + "bombon-afiche.webp", "center 30%"]],
+    nota: "Este fue un proyecto realizado para la materia de Diseño Gráfico Nivel III - Cátedra Belluccia 2026",
+        caja3d: { ruta: R + "caja3d/", medidas: [240, 160, 40] }, /* troquel: frente 240×160 mm, profundidad 40 mm */
+    portadas: [[R + "bombon-gala-portada.webp", "center 72%"], [R + "bombon-afiche.webp", "center 30%"]],
     nombre: "Bombón Gala",
     categoria: "PACKAGING",
     titulo: "Diseño de Packaging para<br>góndola de supermercado",
@@ -45,7 +46,8 @@ const PROYECTOS = [
   },
   {
     id: "raiz",
-    portadas: [[R + "raiz-portada.webp", "center top"], [R + "raiz-ui.webp", "center"], [R + "raiz-home.webp", "right center"]],
+    nota: "Este fue un proyecto realizado para la materia de Diseño Gráfico Nivel III - Cátedra Belluccia 2026",
+        portadas: [[R + "raiz-portada.webp", "center top"], [R + "raiz-ui.webp", "center"], [R + "raiz-home.webp", "right center"]],
     nombre: "Raíz",
     categoria: "DISEÑO WEB",
     titulo: "Diseño Web para una academia de<br>restauración de muebles",
@@ -66,7 +68,8 @@ const PROYECTOS = [
   },
   {
     id: "jardin-botanico",
-    portadas: [[R + "jardin-botanico-portada.webp", "center 40%"], [R + "jardin-07.webp", "center"], [R + "jardin-12.webp", "center"], [R + "jardin-00.webp", "center"]],
+    nota: "Este fue un proyecto realizado para la materia de Diseño Gráfico Nivel III - Cátedra Belluccia 2026",
+        portadas: [[R + "jardin-botanico-portada.webp", "center 40%"], [R + "jardin-07.webp", "center"], [R + "jardin-12.webp", "center"], [R + "jardin-00.webp", "center"]],
     nombre: "Jardín Botánico",
     categoria: "UX / UI",
     titulo: "Diseño de aplicación para el<br>Jardín Botánico de Bs.Aires",
@@ -87,7 +90,8 @@ const PROYECTOS = [
   },
   {
     id: "cruce-urbano",
-    portadas: [[R + "cruce-urbano-portada.webp", "center 35%"], [R + "cruce-photo-op.webp", "center 40%"], [R + "cruce-colectivo.webp", "center"], [R + "cruce-merch.webp", "center 45%"], [R + "cruce-mupi.webp", "center 40%"]],
+    nota: "Este fue un proyecto realizado para la materia de Diseño Gráfico Nivel III - Cátedra Belluccia 2026",
+        portadas: [[R + "cruce-urbano-portada.webp", "center 35%"], [R + "cruce-photo-op.webp", "center 40%"], [R + "cruce-colectivo.webp", "center"], [R + "cruce-merch.webp", "center 45%"], [R + "cruce-mupi.webp", "center 40%"]],
     nombre: "Cruce Urbano",
     categoria: "SISTEMA DE IDENTIDAD",
     titulo: "Diseño de sistema gráfico<br>para evento efímero",
@@ -95,7 +99,7 @@ const PROYECTOS = [
     imagen: R + "cruce-urbano-portada.webp", posicion: "center 35%",
     resumen: "Identidad audaz y callejera para un torneo de básquet 3x3, skate y fútbol urbano en Villa Crespo, del 14 al 16 de noviembre.",
     ficha: { Rol: "Identidad y sistema gráfico", Tipo: "[individual / grupal]", Herramientas: "Illustrator · Photoshop · After Effects" },
-    nota: "Proyecto académico. Las marcas sponsor (Nike, Gatorade, Rexona, Quilmes) forman parte de la consigna.",
+    aclaracion: "Proyecto académico. Las marcas sponsor (Nike, Gatorade, Rexona, Quilmes) forman parte de la consigna.",
     desafio: "Crear un sistema de identificación y comunicación para un torneo de deportes urbanos que celebra la cultura barrial, con fuerte presencia callejera, aplicado a canchas, indumentaria y señalética, y que promueva la participación en medios físicos y digitales.",
     solucion: "Un sistema con ilustraciones propias, color saturado y tipografía de impacto, que se lleva de la calle a las redes: logo animado, afiches, vía pública, merch y una photo opportunity para que el público sea parte del evento.",
     proceso: [

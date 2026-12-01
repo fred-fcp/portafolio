@@ -88,7 +88,7 @@ if (caso) {
   const item = x => /\.(mp4|webm)$/.test(x) ? `<video src="${x}" autoplay muted loop playsinline></video>`
     : x.startsWith("assets/") ? `<img src="${x}" alt="" loading="lazy">` : ph(x);
   document.title = `${p.nombre} · Fred`;
-  if (p.id === "bombon-gala") caso.innerHTML = casoBombon(p, sig); else caso.innerHTML = `
+  if (p.id === "bombon-gala") caso.innerHTML = casoBombon(p, sig); else if (p.id === "raiz") caso.innerHTML = casoRaiz(p, sig); else if (p.id === "jardin-botanico") caso.innerHTML = casoJardin(p, sig); else if (p.id === "cruce-urbano") caso.innerHTML = casoCruce(p, sig); else caso.innerHTML = `
   <section class="contenedor caso__intro">
     <a class="boton volver" href="index.html#p-${p.id}">← Volver a proyectos</a>
     <p class="caso__rotulo">${esc(p.categoria)} · Proyecto académico · ${esc(p.catedra)}</p>
@@ -103,7 +103,7 @@ if (caso) {
       <div class="revelar"><b>01</b><h3>Proyecto</h3><p>${esc(p.desafio)}</p></div>
       <div class="revelar"><b>02</b><h3>La propuesta</h3><p>${esc(p.solucion)}</p></div>
     </div>
-    ${p.nota ? `<p style="margin-top:40px;font-size:16px">* ${esc(p.nota)}</p>` : ""}
+    ${p.aclaracion ? `<p style="margin-top:40px;font-size:16px">* ${esc(p.aclaracion)}</p>` : ""}
   </section>
   ${p.caja3d ? `<section class="seccion contenedor caja3d-sec" style="padding-top:0">
     <h2 class="titulo-mono">LA CAJA EN 3D</h2>
@@ -118,7 +118,10 @@ if (caso) {
         : `<div class="bloque__imgs">${imgs.map(item).join("")}</div>`}</div>`).join("")}
     </div>
   </section>
-  <div class="siguiente-fila"><a class="siguiente" href="proyecto.html?p=${sig.id}" data-nombre="${esc(sig.nombre)}" aria-label="Siguiente proyecto: ${esc(sig.nombre)}">Siguiente proyecto${FLECHA}</a></div>`;
+  ${filaSiguiente(p, sig)}`;
+  /* Arriba de todo: volver al proyecto anterior (el primero no tiene) */
+  const ant = PROYECTOS[idx - 1];
+  if (ant) caso.insertAdjacentHTML("afterbegin", `<div class="anterior-fila"><a class="siguiente siguiente--ant" href="proyecto.html?p=${ant.id}" data-nombre="${esc(ant.nombre)}" aria-label="Proyecto anterior: ${esc(ant.nombre)}">${FLECHA}Proyecto anterior</a></div>`);
 }
 
 /* ---------- Links de CV ---------- */
@@ -193,6 +196,180 @@ document.querySelectorAll(".boton").forEach(b => {
   b.innerHTML = `<span class="boton__bg" aria-hidden="true"><span class="boton__capas"><span class="boton__capa boton__capa--1"></span><span class="boton__capa boton__capa--2"></span><span class="boton__capa boton__capa--3"></span></span></span><span class="boton__txt"><span class="boton__txt-a">${t}</span><span class="boton__txt-b" aria-hidden="true">${b.dataset.hover || t}</span></span>`;
 });
 
+/* Fila final: proyecto anterior (no en el primero) · nota de cátedra · siguiente proyecto */
+function filaSiguiente(p, sig) {
+  const i = PROYECTOS.indexOf(p), ant = i > 0 ? PROYECTOS[i - 1] : null;
+  const anterior = ant ? `<a class="siguiente siguiente--ant" href="proyecto.html?p=${ant.id}" data-nombre="${esc(ant.nombre)}" aria-label="Proyecto anterior: ${esc(ant.nombre)}">${FLECHA}Proyecto anterior</a>` : "";
+  return `<div class="siguiente-fila">${anterior}${notaCatedra(p)}<a class="siguiente" href="proyecto.html?p=${sig.id}" data-nombre="${esc(sig.nombre)}" aria-label="Siguiente proyecto: ${esc(sig.nombre)}">Siguiente proyecto${FLECHA}</a></div>`;
+}
+
+/* Nota de cátedra junto a "Siguiente proyecto" */
+function notaCatedra(p) { return p.nota ? `<p class="siguiente-nota">${esc(p.nota)}</p>` : ""; }
+
+/* ---------- Página de Cruce Urbano (Figma Page 1 · Desktop - 5) ----------
+   Tramos con medidas de Figma (lienzo) + imágenes al corte que ocupan todo el ancho (flujo normal) */
+function casoCruce(p, sig) {
+  const B = "assets/proyectos/cruce/", IG = "https://www.instagram.com/cruce.urbano1/";
+  const pos = (x, y, w, h) => `style="--x:${x};--y:${y}${w ? ";--w:" + w : ""}${h ? ";--h:" + h : ""}"`;
+  const img = (x, y, w, h, src, alt, extra = "") => `<img class="bg__el ${extra}" ${pos(x, y, w, h)} src="${B}${src}.webp" alt="${alt}" loading="lazy">`;
+  const MED = { chupete: [2200, 1498], mancha: [1600, 233], valla: [1400, 1057], mupi: [1600, 1067], bondi: [2200, 1267], "afiche-calle": [2600, 1451], "photo-op": [2048, 1943], merch: [2600, 2626] };
+  const corte = (src, alt, extra = "") => `<img class="cu__corte ${extra}" src="${B}${src}.webp" width="${MED[src][0]}" height="${MED[src][1]}" alt="${alt}" loading="lazy">`;   // medidas reales: el alto queda reservado antes de cargar
+  const ICO = {
+    play: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>`,
+    pausa: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>`,
+    mudo: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+    sonido: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`
+  };
+  const controles = `<div class="cu__ctrl"><button class="cu__play" type="button" aria-label="Pausar">${ICO.pausa}</button><input class="cu__barra" type="range" min="0" max="1000" value="0" step="1" aria-label="Posición del video"><span class="cu__tiempo">0:00 / 0:00</span><button class="cu__mute" type="button" aria-label="Activar sonido">${ICO.mudo}</button></div>`;
+  const video = (cls, src, label, x, y, w, h) => `<figure class="bg__el cu__vid ${cls}" ${pos(x, y, w, h)}><video src="${B}${src}.mp4" poster="${B}${src}.jpg" muted loop playsinline preload="metadata" aria-label="${label}"></video><figcaption>${label}</figcaption>${controles}</figure>`;
+  const feed = [1, 2, 3, 8, 9, 4, 10, 11, 12];
+  const grilla = [[636, 833], [813, 833], [990, 833], [636, 1069], [813, 1069], [991, 1070], [636, 1309], [813, 1309], [991, 1310]];
+  window.CU_ICO = ICO;
+  return `
+  <section class="bg cu" aria-label="${p.nombre}">
+    <div class="bg__lienzo" style="--alto:397">
+      <h1 class="bg__el bg__t cu__titulo" ${pos(193, 76)}>EVENTO EFÍMERO<br>CRUCE URBANO</h1>
+      <div class="bg__el bg__apps cu__apps" ${pos(928, 75)}>
+        <img src="assets/figma/app-illustrator.svg" alt="Illustrator"><img src="assets/figma/app-photoshop.svg" alt="Photoshop"><img src="assets/figma/app-figma.svg" alt="Figma"><img src="assets/figma/app-claude.svg" alt="Claude">
+      </div>
+      <p class="bg__el bg__p" ${pos(193, 214, 471)}>Sistema gráfico audaz y callejero para un torneo de básquet 3x3, skate y fútbol urbano en Villa Crespo, del 14 al 16 de noviembre.</p>
+    </div>
+
+    <figure class="cu__vid cu__logo"><video src="${B}logo-horizontal.mp4" poster="${B}logo-horizontal.jpg" muted loop playsinline preload="auto" aria-label="Logo animado de Cruce Urbano, versión horizontal"></video><button class="cu__mute cu__mute--logo" type="button" aria-label="Activar sonido">${ICO.mudo}</button></figure>
+
+    ${corte("chupete", "Afiche vial de Cruce Urbano en la vía pública")}
+    <div class="cu__manchas" aria-hidden="true">${corte("mancha", "")}${corte("mancha", "", "cu__espejo")}</div>
+    <div class="cu__fila">${corte("valla", "Valla publicitaria de Cruce Urbano", "cu__valla")}${corte("mupi", "Mupi de Cruce Urbano en la calle", "cu__mupi")}</div>
+    ${corte("bondi", "Colectivo ploteado con la gráfica de Cruce Urbano", "cu__bondi")}
+
+    <div class="bg__lienzo" style="--alto:1146">
+      <h2 class="bg__el bg__t" ${pos(193, 79)}>Desplegable + Aficheta</h2>
+      <p class="bg__el bg__p" ${pos(193, 166)}>Formato A2</p>
+      <div class="bg__el cu__desplegable" id="desplegable3d" style="--y:216;--h:900" data-frente="${B}cronograma.webp" data-dorso="${B}afiche.webp" role="img" aria-label="Desplegable de Cruce Urbano en 3D: se pliega y despliega, y se puede girar arrastrando">
+        <div class="cu__controles"><button type="button" data-accion="plegar">Plegar</button><label class="cu__pliegue"><span class="sr">Plegado del desplegable</span><input type="range" min="0" max="100" value="0" step="1"></label><button type="button" data-accion="desplegar">Desplegar</button><button type="button" data-accion="afiche">Ver afiche</button></div>
+      </div>
+    </div>
+    ${corte("afiche-calle", "Afiche de Cruce Urbano pegado en la calle junto a una cancha")}
+
+    <div class="bg__lienzo" style="--alto:3182">
+      <h2 class="bg__el bg__t" ${pos(191, 63)}>Streaming Overlays</h2>
+      <p class="bg__el bg__p" ${pos(194, 130)}>El evento se transmitió en vivo</p>
+      ${img(915, 256, 414, 233, "overlay-3", "Overlay de transmisión con entrevistas")}
+      ${img(106, 256, 414, 233, "overlay-1", "Overlay de inicio de transmisión")}
+      ${img(360, 124, 712, 534, "overlay-mac", "Transmisión en vivo del evento en una notebook")}
+
+      <h2 class="bg__el bg__t" ${pos(191, 698)}>Redes sociales</h2>
+      <p class="bg__el cu__etiqueta" ${pos(189, 759)}>Feed</p>
+      <a class="bg__el cu__etiqueta cu__ig-link" ${pos(944, 763)} href="${IG}" target="_blank" rel="noopener" aria-label="Instagram de Cruce Urbano: cruce.urbano1"><svg class="cu__ig-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg>Cruce.urbano1 ${FLECHA}</a>
+      <div class="bg__el cu__feed-caja" ${pos(152, 805, 430, 738)}><img class="cu__feed" src="${B}feed-mockup.webp" alt="Perfil de Instagram de @cruce.urbano1 en un celular" loading="lazy"></div>
+      ${feed.map((n, i) => `<a class="bg__el cu__post" ${pos(grilla[i][0], grilla[i][1], 176, 234)} href="${IG}" target="_blank" rel="noopener" aria-label="Ver en Instagram"><img src="${B}redes/redes-${String(n).padStart(2, "0")}.webp" alt="Publicación de @cruce.urbano1" loading="lazy"></a>`).join("")}
+
+      <p class="bg__el cu__etiqueta" ${pos(189, 1606)}>Reels</p>
+      ${video("cu__reel", "reel-teaser", "Teaser", 145, 1656, 365, 649)}
+      ${video("cu__reel", "reel-promo", "Promocional", 527, 1656, 365, 649)}
+      ${video("cu__reel", "reel-logo", "Logo animado", 908, 1656, 365, 649)}
+      ${video("cu__reel cu__reel--h", "reel-espera", "Video de espera", 145, 2345, 1128, 635)}
+
+      <h2 class="bg__el bg__t" ${pos(195, 3088)}>Photo Opportunity</h2>
+    </div>
+    ${corte("photo-op", "Photo opportunity de Cruce Urbano en el evento", "cu__pantalla")}
+
+    <div class="bg__lienzo" style="--alto:2170">
+      <h2 class="bg__el bg__t" ${pos(381, 82)}>Web / Mobile</h2>
+      <div class="bg__el cu__sabana" ${pos(374, 270, 454, 1662)}><img src="${B}web-desktop.webp" alt="Web de Cruce Urbano completa, versión escritorio" loading="lazy"></div>
+      <div class="bg__el cu__sabana cu__sabana--m" ${pos(930, 240, 127, 1692)}><img src="${B}web-mobile.webp" alt="Web de Cruce Urbano completa, versión celular" loading="lazy"></div>
+      ${img(326, 82, 532, 452, "web-mac", "Web de Cruce Urbano en una notebook", "cu__device")}
+      ${img(910, 150, 181, 342, "web-phone", "Web de Cruce Urbano en un celular", "cu__device")}
+
+      <h2 class="bg__el bg__t" ${pos(636, 2050)}>Merch</h2>
+    </div>
+    ${corte("merch", "Merch de Cruce Urbano: remera, gorra, tote bag, skate y más")}
+  </section>
+  ${filaSiguiente(p, sig)}`;
+}
+
+/* ---------- Página de App Jardín Botánico (Figma Page 1 · Desktop - 4) ---------- */
+function casoJardin(p, sig) {
+  const B = "assets/proyectos/jardin-app/";
+  const PROTO = (p.enlaces || []).find(e => /figma/.test(e[1]))?.[1] || "#";
+  const proto = `<a class="boton boton--naranja rz__boton jb__boton" href="${PROTO}" target="_blank" rel="noopener" data-hover="Probá la app">Ver prototipo</a>`;
+  const pos = (x, y, w) => `style="--x:${x};--y:${y}${w ? ";--w:" + w : ""}"`;
+  /* Ilustraciones que se mueven: posición en % de la diapositiva (salen del PDF original) */
+  const FLORES = {"1":[{"src":"flor-158.webp","x":80.155,"y":37.234,"w":25.862,"h":59.6,"flip":false},{"src":"flor-151.webp","x":73.193,"y":56.104,"w":21.152,"h":45.383,"flip":false},{"src":"flor-157.webp","x":-7.736,"y":35.714,"w":32.493,"h":66.718,"flip":false},{"src":"flor-150.webp","x":10.737,"y":64.564,"w":16.057,"h":39.65,"flip":false}],"5":[{"src":"flor-152.webp","x":79.769,"y":9.885,"w":9.322,"h":25.432,"flip":true}],"6":[{"src":"flor-150.webp","x":1.432,"y":24.934,"w":16.057,"h":39.65,"flip":false},{"src":"flor-158.webp","x":61.055,"y":4.115,"w":23.958,"h":55.212,"flip":false},{"frente":"slide-06-frente.webp"}],"13":[{"src":"flor-70.webp","x":13.637,"y":33.215,"w":22.914,"h":48.209,"flip":false},{"src":"flor-71.webp","x":38.886,"y":4.791,"w":22.228,"h":87.644,"flip":false}],"17":[{"src":"flor-150.webp","x":38.259,"y":61.84,"w":17.104,"h":42.237,"flip":false},{"src":"flor-151.webp","x":20.178,"y":55.733,"w":22.532,"h":48.344,"flip":false},{"src":"flor-150.webp","x":57.377,"y":60.347,"w":17.104,"h":42.237,"flip":true},{"src":"flor-152.webp","x":47.848,"y":53.911,"w":19.057,"h":51.988,"flip":false}],"18":[{"src":"flor-157.webp","x":-1.692,"y":51.671,"w":23.923,"h":49.121,"flip":false},{"src":"flor-150.webp","x":12.88,"y":66.534,"w":16.057,"h":39.65,"flip":false},{"src":"flor-158.webp","x":79.192,"y":50.973,"w":23.958,"h":55.212,"flip":false},{"src":"flor-151.webp","x":69.16,"y":59.824,"w":21.152,"h":45.383,"flip":false}]};
+  const LISTA = [1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]; // la 3 (hipótesis repetida) no va
+  const slides = LISTA.map((n, i) => {
+    const carga = i < 2 ? "eager" : "lazy";
+    const flores = (FLORES[n] || []).map((f, k) => f.frente ? `<img class="jb__frente" src="${B}${f.frente}" alt="" aria-hidden="true" loading="${carga}">` : `<img class="jb__flor${n === 13 ? " jb__flor--flota" : ""}" src="${B}${f.src}" alt="" aria-hidden="true" loading="${carga}" style="left:${f.x}%;top:${f.y}%;width:${f.w}%;height:${f.h}%;--s:${f.flip ? -1 : 1};--dur:${(5.2 + ((n * 3 + k * 7) % 5) * .6).toFixed(1)}s;--del:-${((n + k * 3) % 5) * .9}s">`).join("");
+    return `<div class="jb__slide"><img src="${B}slide-${String(n).padStart(2, "0")}.webp" width="2880" height="1620" alt="Presentación App Jardín Botánico, diapositiva ${i + 1} de ${LISTA.length}" loading="${carga}" decoding="async">${flores}</div>`;
+  }).join("");
+  return `
+  <section class="bg jb" aria-label="${p.nombre}">
+    <div class="bg__lienzo" style="--alto:319">
+      <h1 class="bg__el bg__t" ${pos(195, 76)}>APP JARDÍN BOTÁNICO</h1>
+      <div class="bg__el bg__apps jb__apps" ${pos(1010, 76)}>
+        <img src="assets/figma/app-illustrator.svg" alt="Illustrator"><img src="assets/figma/app-photoshop.svg" alt="Photoshop"><img src="assets/figma/app-figma.svg" alt="Figma">
+      </div>
+      <div class="bg__el" ${pos(1010, 166)}>${proto}</div>
+      <p class="bg__el bg__p" ${pos(195, 167, 585)}>Una app que <b>centraliza mapa, recorridos, agenda y fichas de las plantas</b>, con una capa lúdica de figuritas coleccionables para que la visita sea una experiencia. El diferencial, reducir el tiempo de búsqueda y la pérdida de actividades.</p>
+    </div>
+    <div class="jb__slides">${slides}</div>
+    <div class="jb__rol">
+      <div class="jb__rol-in">
+        <h2 class="bg__t">ROL DENTRO<br>DEL PROYECTO</h2>
+        <p class="bg__p"><b class="bl">Mi rol</b> en este proyecto fue <b>coordinar el equipo</b>, <b>realizar las ilustraciones</b> de toda la app, diseñar las <b>pantallas del onboarding, home, foro, figuras,</b> y <b>diseñar por completo la presentación</b>.</p>
+        ${proto}
+      </div>
+    </div>
+  </section>
+  ${filaSiguiente(p, sig)}`;
+}
+
+/* ---------- Página de Raíz (Figma Page 1 · Desktop - 3) ---------- */
+function casoRaiz(p, sig) {
+  const B = "assets/proyectos/raiz/", WEB = "https://fred-fcp.github.io/Tp2-Web/";
+  const pos = (x, y, w, h) => `style="--x:${x};--y:${y}${w ? ";--w:" + w : ""}${h ? ";--h:" + h : ""}"`;
+  const boton = `<a class="boton boton--naranja rz__boton" href="${WEB}" target="_blank" rel="noopener" data-hover="Entrá al Atlas">Explorar Raíz</a>`;
+  return `
+  <section class="bg rz" aria-label="${p.nombre}">
+    <div class="bg__lienzo" style="--alto:3240">
+      <h1 class="bg__el bg__t" ${pos(195, 64)}>RAÍZ</h1>
+      <div class="bg__el bg__apps rz__apps" ${pos(1022, 64)}>
+        <img src="assets/figma/app-claude.svg" alt="Claude"><img src="assets/figma/app-photoshop.svg" alt="Photoshop"><img class="rz__gemini" src="assets/figma/app-gemini.svg" alt="Gemini">
+      </div>
+
+      <div class="bg__el rz__franja" style="--y:948;--h:307" aria-hidden="true"></div>
+      <img class="bg__el rz__herramientas" ${pos(-48, 948, 1528, 621)} src="${B}herramientas.webp" alt="Herramientas de restauración de muebles" loading="lazy">
+      <div class="bg__el rz__naranja" style="--y:181;--h:853" aria-hidden="true"></div>
+      <a class="bg__el rz__hero" ${pos(135, 240, 1173, 736)} href="${WEB}" target="_blank" rel="noopener" aria-label="Abrir la web de Raíz (se abre en otra pestaña)"><video src="${B}hero-raiz.mp4" poster="${B}hero-raiz-poster.webp" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video></a>
+
+      <a class="bg__el rz__capsula" ${pos(191, 1540, 506, 674)} href="${WEB}" target="_blank" rel="noopener" aria-label="Abrir la web de Raíz (se abre en otra pestaña)"><img src="${B}capsula.webp" alt="Cápsula 01 de la web de Raíz" loading="lazy"></a>
+      <div class="bg__el rz__texto" ${pos(751, 1569, 450)}>
+        <h2 class="bg__t">PROYECTO</h2>
+        <p class="bg__p">La restauración de piezas históricas hoy pide un enfoque moderno. <b>El cliente quería dejar atrás la imagen del taller de los 90</b>, lleno de polvo y barnices oscuros, con una web fresca que comunique la nueva vida de los muebles.</p>
+        <p class="bg__p">Web para una academia de restauración integral de muebles. El contraste entre la pieza antigua y una intervención fresca y moderna.</p>
+        ${boton}
+      </div>
+
+      <div class="bg__el rz__propuesta" style="--y:2249;--h:746">
+        <img src="${B}propuesta-fondo.webp" alt="" loading="lazy">
+        <div class="rz__propuesta-txt">
+          <h2 class="bg__t">PROPUESTA</h2>
+          <p class="bg__p">Una <b>interfaz oscura y elegante</b> donde el mueble antiguo convive con acentos vibrantes y tipografía contemporánea. La página de detalle explica el Servicio de Restauración Integral, siendo diagnóstico, reparación estructural y rediseño estético.</p>
+          ${boton}
+        </div>
+      </div>
+
+      <div class="bg__el rz__verde" style="--y:2968;--h:272">
+        <div class="rz__verde-in">
+          <div class="rz__verde-t"><a class="rz__verde-link" href="${WEB}" target="_blank" rel="noopener" data-movil aria-label="Responsive: abrir la web de Raíz en tamaño celular">RESPONSIVE${FLECHA}</a><a class="rz__verde-link" href="${WEB}ui-library.html" target="_blank" rel="noopener" aria-label="Abrir la biblioteca UI de Raíz">BIBLIOTECA UI${FLECHA}</a></div>
+          <p class="bg__p">Este proyecto es <b>responsive</b> y cuenta con una <b>biblioteca UI</b> donde se muestra el sistema de diseño usado.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  ${filaSiguiente(p, sig)}`;
+}
+
 /* ---------- Página de Bombón Gala (Figma Page 1 · Desktop - 2) ---------- */
 function casoBombon(p, sig) {
   const B = "assets/proyectos/bombon/";
@@ -238,7 +415,7 @@ function casoBombon(p, sig) {
       </div>
     </div>
   </section>
-  <div class="siguiente-fila"><a class="siguiente" href="proyecto.html?p=${sig.id}" data-nombre="${esc(sig.nombre)}" aria-label="Siguiente proyecto: ${esc(sig.nombre)}">Siguiente proyecto${FLECHA}</a></div>`;
+  ${filaSiguiente(p, sig)}`;
 }
 
 /* Dieline: lupa sobre la imagen y recuadro con el zoom al lado del cursor */
@@ -263,4 +440,58 @@ document.querySelectorAll(".bg__dieline").forEach(d => {
   d.addEventListener("pointerenter", e => { if (e.pointerType !== "mouse") return; d.classList.add("zoom"); panel.classList.add("ver"); mover(e); });
   d.addEventListener("pointermove", e => { if (e.pointerType === "mouse") mover(e); });
   d.addEventListener("pointerleave", () => { d.classList.remove("zoom"); panel.classList.remove("ver"); });
+});
+
+/* ---------- Cruce Urbano: reproductor de videos y pestañas de AR ---------- */
+const mmss = t => isFinite(t) ? `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}` : "0:00";
+document.querySelectorAll(".cu__vid").forEach(fig => {
+  const v = fig.querySelector("video"), I = window.CU_ICO;
+  const play = fig.querySelector(".cu__play"), barra = fig.querySelector(".cu__barra"), tiempo = fig.querySelector(".cu__tiempo"), mute = fig.querySelector(".cu__mute");
+  let manual = false;                                   // si la persona pausa, no se reanuda sola al volver a verlo
+  new IntersectionObserver(([e]) => { if (e.isIntersecting && !manual) v.play().catch(() => {}); else if (!e.isIntersecting) v.pause(); }, { threshold: .35 }).observe(fig);
+  const icono = () => { if (play) { play.innerHTML = v.paused ? I.play : I.pausa; play.setAttribute("aria-label", v.paused ? "Reproducir" : "Pausar"); } };
+  v.addEventListener("play", icono); v.addEventListener("pause", icono);
+  if (play) play.addEventListener("click", () => { manual = !v.paused; v.paused ? v.play() : v.pause(); });
+  if (barra) {
+    const mover = () => { if (v.duration) barra.value = v.currentTime / v.duration * 1000; tiempo.textContent = `${mmss(v.currentTime)} / ${mmss(v.duration)}`; barra.style.setProperty("--p", barra.value / 10 + "%"); };
+    v.addEventListener("timeupdate", mover); v.addEventListener("loadedmetadata", mover);
+    barra.addEventListener("input", () => { if (v.duration) v.currentTime = barra.value / 1000 * v.duration; mover(); });
+  }
+  mute.addEventListener("click", () => {
+    const activar = v.muted;
+    if (activar) document.querySelectorAll(".cu__vid").forEach(o => { const ov = o.querySelector("video"), ob = o.querySelector(".cu__mute"); if (ov !== v && !ov.muted) { ov.muted = true; ob.innerHTML = I.mudo; ob.setAttribute("aria-label", "Activar sonido"); } });
+    v.muted = !activar; if (activar) v.play().catch(() => {});
+    mute.innerHTML = activar ? I.sonido : I.mudo; mute.setAttribute("aria-label", activar ? "Silenciar" : "Activar sonido");
+  });
+});
+
+
+/* ---------- Visor: clic en una imagen del proyecto para verla completa ---------- */
+document.querySelectorAll(".cu img.cu__corte:not(.cu__manchas img), .cu img.bg__el, .cu .cu__fila img").forEach(im => {
+  im.classList.add("ampliable"); im.tabIndex = 0; im.setAttribute("role", "button");
+  const abrir = () => {
+    const v = document.createElement("div"); v.className = "visor"; v.setAttribute("role", "dialog"); v.setAttribute("aria-label", im.alt || "Imagen ampliada");
+    v.innerHTML = `<img src="${im.currentSrc || im.src}" alt="${esc(im.alt)}"><button type="button" aria-label="Cerrar">✕</button>`;
+    const cerrar = () => { v.classList.remove("ver"); setTimeout(() => v.remove(), 250); removeEventListener("keydown", tecla); im.focus(); };
+    const tecla = e => { if (e.key === "Escape") cerrar(); };
+    v.addEventListener("click", cerrar); addEventListener("keydown", tecla);
+    document.body.appendChild(v); requestAnimationFrame(() => v.classList.add("ver")); v.querySelector("button").focus();
+  };
+  im.addEventListener("click", abrir); im.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrir(); } });
+});
+
+/* Raíz · Responsive: abre la web en una ventana con tamaño de celular */
+document.querySelectorAll("a[data-movil]").forEach(a => a.addEventListener("click", e => {
+  const w = window.open(a.href, "raizMovil", "popup=yes,width=390,height=844,left=" + Math.max(0, (screen.availWidth - 390) / 2) + ",top=40");
+  if (w) e.preventDefault();                                             // si el navegador bloquea la ventana, se abre normal en otra pestaña
+}));
+
+/* Cruce Urbano · celular del feed: se inclina en 3D siguiendo el mouse */
+document.querySelectorAll(".cu__feed-caja").forEach(caja => {
+  const im = caja.querySelector("img");
+  caja.addEventListener("pointermove", e => {
+    const r = caja.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    im.style.transform = `rotateY(${x * 18}deg) rotateX(${-y * 14}deg) translateZ(30px)`;
+  });
+  caja.addEventListener("pointerleave", () => { im.style.transform = ""; });
 });

@@ -129,7 +129,7 @@
 
   /* ---------- Imágenes: aparecen a saltos cada vez que entran en pantalla (bajando o subiendo) ---------- */
   const repetir = { start: "top 92%", end: "bottom 8%", toggleActions: "restart none restart none" };
-  gsap.utils.toArray(".bg img.bg__el, .bg__apps img, .bg__dieline, .bg__fotos img, .media-alta, .bloque__imgs > *").forEach(el => {
+  gsap.utils.toArray(".bg img.bg__el:not(.cu__mancha), .cu__corte:not(.cu__manchas img), .cu__vid, .cu__post, .bg a.rz__capsula, .bg__apps img, .bg__dieline, .bg__fotos img, .media-alta, .bloque__imgs > *").forEach(el => {
     gsap.fromTo(el, { autoAlpha: 0, y: 70, scale: .96 },
       { autoAlpha: 1, y: 0, scale: 1, duration: 1.1, ease: "power3.out", scrollTrigger: { trigger: el, ...repetir } });
   });
@@ -149,6 +149,20 @@
       .to(letras, { fillOpacity: 1, duration: .3, ease: "power1.out", stagger: .025 }, "-=.25")
       .to(letras, { strokeWidth: 0, duration: .2 }, "-=.15");
   });
+  /* Cruce Urbano: la web completa sale como una sábana desde abajo del dispositivo */
+  gsap.utils.toArray(".cu__sabana img").forEach(img => {
+    gsap.fromTo(img, { yPercent: -100 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: img.parentElement, start: "top 75%", end: "top 5%", scrub: .8 } });
+  });
+  /* Celular del feed: entra girando en 3D desde el costado (se repite al volver) */
+  gsap.utils.toArray(".cu__feed-caja").forEach(el => {
+    gsap.fromTo(el, { autoAlpha: 0, x: -90, rotationY: -38, rotationZ: -6, transformPerspective: 1100 },
+      { autoAlpha: 1, x: 0, rotationY: 0, rotationZ: 0, duration: 1.3, ease: "power3.out", scrollTrigger: { trigger: el, ...repetir } });
+  });
+  /* Las imágenes cargan tarde: recalcular dónde empieza cada animación cuando terminan de cargar */
+  let recalculo;
+  const recalcular = () => { clearTimeout(recalculo); recalculo = setTimeout(() => ScrollTrigger.refresh(), 200); };
+  addEventListener("load", recalcular);
+  document.querySelectorAll(".bg img").forEach(im => { if (!im.complete) im.addEventListener("load", recalcular, { once: true }); });
   /* Bloques de proyectos de la home: se destapan de abajo hacia arriba */
   gsap.utils.toArray(".bloque-proyecto").forEach(el => {
     gsap.fromTo(el, { clipPath: "inset(18% 0% 0% 0%)", y: 50, autoAlpha: 0 },
