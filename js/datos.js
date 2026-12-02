@@ -7,7 +7,7 @@
    ========================================================= */
 const CONTACTO = {
   mail: "fred17cedeno@gmail.com",
-  telefono: "+5491133702882",
+  telefono: "+54 9 11 3370-2882",
   whatsapp: "https://wa.me/5491133702882",
   instagram: "@fredd.designs",
   instagramUrl: "https://instagram.com/fredd.designs",
@@ -102,7 +102,7 @@ const PROYECTOS = [
     titulo: "Diseño de sistema gráfico<br>para evento efímero",
     catedra: CATEDRA,
     imagen: R + "cruce-urbano-portada.webp", posicion: "center 35%",
-    resumen: "Identidad audaz y callejera para un torneo de básquet 3x3, skate y fútbol urbano en Villa Crespo, del 14 al 16 de noviembre.",
+    resumen: "Identidad audaz y callejera para un torneo de básquet 3x3, skate y fútbol urbano en Villa Crespo, del 14 al 17 de noviembre.",
     ficha: { Rol: "Identidad y sistema gráfico", Tipo: "Individual", Herramientas: "Illustrator · Photoshop · After Effects" },
     aclaracion: "Proyecto académico. Las marcas sponsor (Nike, Gatorade, Rexona, Quilmes) forman parte de la consigna.",
     desafio: "Crear un sistema de identificación y comunicación para un torneo de deportes urbanos que celebra la cultura barrial, con fuerte presencia callejera, aplicado a canchas, indumentaria y señalética, y que promueva la participación en medios físicos y digitales.",

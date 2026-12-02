@@ -37,7 +37,7 @@ $("#pie").outerHTML = `
       <div><h4>Navegación</h4><ul>
         <li><a href="index.html#proyectos">Proyectos</a></li>
         <li><a href="index.html#sobre-mi">Sobre mí</a></li>
-        <li><a href="${window.IDIOMA === "en" ? CONTACTO.cvEn : CONTACTO.cv}" target="_blank" rel="noopener" data-cv>cv</a></li>
+        <li><a href="${window.IDIOMA === "en" ? CONTACTO.cvEn : CONTACTO.cv}" target="_blank" rel="noopener" data-cv>CV</a></li>
         <li><a href="${CONTACTO.behance}" target="_blank" rel="noopener">Behance</a></li></ul></div>
       <div><h4>Contacto</h4><ul>
         <li><a href="mailto:${CONTACTO.mail}">${CONTACTO.mail}</a></li>
@@ -324,7 +324,7 @@ function casoCruce(p, sig) {
       <div class="bg__el bg__apps cu__apps" ${pos(851, 75)}>
         <img src="assets/figma/app-illustrator.svg" alt="Illustrator"><img src="assets/figma/app-photoshop.svg" alt="Photoshop"><img src="assets/figma/app-after-effects.svg" alt="After Effects"><img src="assets/figma/app-figma.svg" alt="Figma"><img src="assets/figma/app-claude.svg" alt="Claude">
       </div>
-      <p class="bg__el bg__p" ${pos(193, 214, 471)}>Sistema gráfico audaz y callejero para un torneo de básquet 3x3, skate y fútbol urbano en Villa Crespo, del 14 al 16 de noviembre.</p>
+      <p class="bg__el bg__p" ${pos(193, 214, 471)}>Sistema gráfico audaz y callejero para un torneo de básquet 3x3, skate y fútbol urbano en Villa Crespo, del 14 al 17 de noviembre.</p>
     </div>
 
     <figure class="cu__vid cu__logo"><video src="${B}logo-horizontal.mp4" poster="${B}logo-horizontal.jpg" muted loop playsinline preload="auto" aria-label="Logo animado de Cruce Urbano, versión horizontal"></video><button class="cu__mute cu__mute--logo" type="button" aria-label="Activar sonido">${ICO.mudo}</button></figure>
@@ -444,7 +444,7 @@ function casoRaiz(p, sig) {
         <img src="${B}propuesta-fondo.webp" alt="" loading="lazy">
         <div class="rz__propuesta-txt">
           <h2 class="bg__t">PROPUESTA</h2>
-          <p class="bg__p">Una <b>interfaz oscura y elegante</b> donde el mueble antiguo convive con acentos vibrantes y tipografía contemporánea. La página de detalle explica el Servicio de Restauración Integral, siendo diagnóstico, reparación estructural y rediseño estético.</p>
+          <p class="bg__p">Una <b>interfaz oscura y elegante</b> donde el mueble antiguo convive con acentos vibrantes y tipografía contemporánea. La página de detalle explica el Servicio de Restauración Integral, que incluye diagnóstico, reparación estructural y rediseño estético.</p>
           ${boton}
         </div>
       </div>
@@ -492,7 +492,7 @@ function casoBombon(p, sig) {
       <img class="bg__el" ${pos(171, 2891, 658, 528)} src="${B}caja-lavanda.webp" alt="Caja sabor lavanda y miel" loading="lazy">
       <img class="bg__el" ${pos(681, 2925, 588, 447)} src="${B}bombon-lavanda.webp" alt="Bombón lavanda y miel" loading="lazy">
       <div class="bg__el bg__fila bg__fila--var" ${pos(381, 3407)}><h2 class="bg__t" style="width:calc(314 * var(--u))">VARIANTES DE SABOR</h2>
-        <p class="bg__p" style="width:calc(357 * var(--u))">Lavanda y Miel / Pistacho Intense, como variantes. <b>Misma estructura</b><span class="nar">, un </span><b>color e ilustración</b> por sabor para <b>reconocerlos al instante.</b></p></div>
+        <p class="bg__p" style="width:calc(357 * var(--u))">Dos variantes: Lavanda y Miel, y Pistacho Intense. <b>Misma estructura</b><span class="nar">, un </span><b>color e ilustración</b> por sabor para <b>reconocerlos al instante.</b></p></div>
       <img class="bg__el" ${pos(135, 3535, 694, 529)} src="${B}caja-pistacho.webp" alt="Caja sabor pistacho intense" loading="lazy">
       <img class="bg__el" ${pos(667, 3596, 565, 468)} src="${B}bombon-pistacho.webp" alt="Bombón pistacho intense" loading="lazy">
 
