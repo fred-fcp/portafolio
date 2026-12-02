@@ -14,7 +14,7 @@
   if (guardado("noContar") === "1") return;
   if (/^(localhost|127\.|\[::1\])/.test(location.hostname) || location.protocol === "file:") return;
   const ua = navigator.userAgent || "";
-  if (navigator.webdriver || /bot|crawl|spider|slurp|preview|headless|lighthouse|pagespeed|facebookexternalhit|whatsapp|telegram|discord|linkedin|embedly|quora|pinterest|vkshare|w3c_validator/i.test(ua)) return;
+  if (navigator.webdriver || /bot\b|bot\/|crawl|spider|slurp|headless|lighthouse|pagespeed|facebookexternalhit|whatsapp\/|embedly|vkshare|w3c_validator/i.test(ua)) return;
 
   /* Sesión y etiqueta ?ref= (se mantiene mientras recorre el sitio) */
   let sesion = sesionGuardado("sesion");
@@ -38,7 +38,10 @@
     const blob = new Blob([datos], { type: "text/plain;charset=UTF-8" });
     if (!(navigator.sendBeacon && navigator.sendBeacon(URL_PLANILLA, blob))) fetch(URL_PLANILLA, { method: "POST", body: datos, keepalive: true, mode: "no-cors" }).catch(() => {});
     enviadas++; acumulado = 0;
+    if (document.visibilityState === "visible") desde = performance.now();   // sigue contando si la página sigue abierta
   };
+  /* Aviso temprano a los 5 s: algunos navegadores de apps (Instagram, LinkedIn…) cierran sin avisar y la visita se perdía */
+  setTimeout(() => { if (document.visibilityState === "visible") enviar(); }, 5000);
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "hidden") enviar(); else desde = performance.now();
   });
