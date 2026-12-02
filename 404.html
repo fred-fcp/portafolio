@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <!-- GitHub Pages muestra esta página en cualquier dirección que no exista: la base apunta siempre a la raíz del portafolio -->
+  <script>document.write('<base href="' + (location.pathname.startsWith("/portafolio/") ? "/portafolio/" : "/") + '">');</script>
+  <title>Página no encontrada · Fred Cedeño</title>
+  <link rel="icon" href="assets/figma/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&family=Spline+Sans+Mono:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="css/estilos.css?v=86">
+  <style>
+    .p404 { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 40px 24px; box-sizing: border-box; text-align: center; background: var(--blanco); overflow: hidden; }
+    .p404__logo { display: block; width: 72px; height: auto; margin: 0 auto 26px; }
+    .p404 .p404__num { position: relative; max-width: none; margin: 0 auto; font: 700 clamp(120px, 26vw, 300px)/.9 var(--f-mono); letter-spacing: -.04em; color: var(--naranja); }
+    .p404__num span { display: inline-block; animation: p404Cae 1s cubic-bezier(.22, 1.25, .36, 1) both; }
+    .p404__num span:nth-child(2) { animation-delay: .12s; transform-origin: 50% 100%; }
+    .p404__num span:nth-child(3) { animation-delay: .24s; }
+    .p404__num::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), rgba(235, 103, 27, .35) calc(10% - 1px) 10%); mix-blend-mode: multiply; pointer-events: none; }
+    @keyframes p404Cae { from { opacity: 0; transform: translateY(-60%) rotate(-14deg); } }
+    .p404 h1 { margin: 22px 0 10px; font: 700 clamp(24px, 4.4vw, 40px)/1.15 var(--f-mono); }
+    .p404 p { max-width: 46ch; margin: 0 auto 28px; font: 400 18px/1.45 var(--f-texto); }
+    .p404__acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+    .p404__en { margin-top: 26px !important; font-size: 14px !important; opacity: .6; }
+    @media (prefers-reduced-motion: reduce) { .p404__num span { animation: none; } }
+  </style>
+</head>
+<body>
+  <main class="p404">
+    <div>
+      <a href="index.html" aria-label="Ir al inicio"><img class="p404__logo" src="assets/figma/logo.svg" alt="Fred"></a>
+      <p class="p404__num" aria-hidden="true"><span>4</span><span>0</span><span>4</span></p>
+      <h1>Esta página se fue de la grilla</h1>
+      <p>La dirección que buscás no existe o cambió de lugar. Pero los proyectos siguen acá.</p>
+      <div class="p404__acciones">
+        <a class="boton boton--naranja" href="index.html" data-hover="¡Vamos!">Volver al inicio</a>
+        <a class="boton" href="index.html#proyectos" data-hover="¿Arrancamos?">Ver proyectos</a>
+      </div>
+      <p class="p404__en">Page not found · <a href="index.html?lang=en">Back to the portfolio</a></p>
+    </div>
+  </main>
+  <script>
+    /* Mismo efecto de los botones del sitio: el texto cambia al pasar el mouse */
+    document.querySelectorAll(".boton").forEach(b => {
+      const t = b.textContent.trim();
+      b.innerHTML = `<span class="boton__bg" aria-hidden="true"><span class="boton__capas"><span class="boton__capa boton__capa--1"></span><span class="boton__capa boton__capa--2"></span><span class="boton__capa boton__capa--3"></span></span></span><span class="boton__txt"><span class="boton__txt-a">${t}</span><span class="boton__txt-b" aria-hidden="true">${b.dataset.hover || t}</span></span>`;
+    });
+  </script>
+</body>
+</html>

@@ -17,6 +17,7 @@ $("#cabecera").outerHTML = `
       <a href="${CONTACTO.behance}" target="_blank" rel="noopener">Behance</a>
       <a href="index.html#sobre-mi">Sobre mí</a>
       <a class="boton boton--naranja" href="index.html#contacto" data-hover="¿Estás listo?">Escribime</a>
+      <a class="idioma" href="?lang=${window.IDIOMA === "en" ? "es" : "en"}${location.search.includes("p=") ? "&p=" + new URLSearchParams(location.search).get("p") : ""}" hreflang="${window.IDIOMA === "en" ? "es" : "en"}" aria-label="${window.IDIOMA === "en" ? "Ver en español" : "View in English"}">${window.IDIOMA === "en" ? "ES" : "EN"}</a>
     </nav>
   </div>
 </header>`;
@@ -66,7 +67,9 @@ if (bloques && typeof HOME_PROYECTOS !== "undefined") bloques.innerHTML = HOME_P
   if (!b.titulo || !p) return `<div class="bloque-proyecto bloque-proyecto--vacio" style="${estilo}" aria-hidden="true"></div>`;
   const portadas = p.portadas || (p.imagen ? [[p.imagen, p.posicion]] : []);
   return `<a class="bloque-proyecto${portadas.length ? " con-imagen" : b.fondo !== "#D9D9D9" ? " bloque-proyecto--color" : ""}" id="p-${b.id}" href="proyecto.html?p=${b.id}" data-nombre="${esc(p.nombre)}" style="${estilo}">
-    ${portadas.map(([src, pos], i) => `<img class="imagen${i ? "" : " activa"}" src="${src}" alt="${i ? "" : "Portada de " + esc(p.nombre)}" loading="${i ? "lazy" : "eager"}" style="object-position:${pos || "center"}">`).join("")}
+    ${portadas.map(([src, pos], i) => /\.mp4$/.test(src)
+      ? `<video class="imagen${i ? "" : " activa"}" src="${src}" autoplay muted loop playsinline preload="metadata" aria-label="Portada de ${esc(p.nombre)}" style="object-position:${pos || "center"}"></video>`
+      : `<img class="imagen${i ? "" : " activa"}" src="${src}" alt="${i ? "" : "Portada de " + esc(p.nombre)}" loading="${i ? "lazy" : "eager"}" style="object-position:${pos || "center"}">`).join("")}
     <div class="contenedor"><h3 style="width:${b.ancho}px">${esc(b.titulo)}</h3><span class="boton ${b.boton === "negro" ? "boton--negro" : "boton--naranja"}">ver más</span></div>
   </a>`;
 }).join("");
@@ -88,7 +91,7 @@ if (caso) {
   const item = x => /\.(mp4|webm)$/.test(x) ? `<video src="${x}" autoplay muted loop playsinline></video>`
     : x.startsWith("assets/") ? `<img src="${x}" alt="" loading="lazy">` : ph(x);
   document.title = `${p.nombre} · Fred`;
-  if (p.id === "bombon-gala") caso.innerHTML = casoBombon(p, sig); else if (p.id === "raiz") caso.innerHTML = casoRaiz(p, sig); else if (p.id === "jardin-botanico") caso.innerHTML = casoJardin(p, sig); else if (p.id === "cruce-urbano") caso.innerHTML = casoCruce(p, sig); else caso.innerHTML = `
+  if (p.id === "bombon-gala") caso.innerHTML = casoBombon(p, sig); else if (p.id === "raiz") caso.innerHTML = casoRaiz(p, sig); else if (p.id === "jardin-botanico") caso.innerHTML = casoJardin(p, sig); else if (p.id === "cruce-urbano") caso.innerHTML = casoCruce(p, sig); else if (p.id === "bookzine") caso.innerHTML = casoBookzine(p, sig); else caso.innerHTML = `
   <section class="contenedor caso__intro">
     <a class="boton volver" href="index.html#p-${p.id}">← Volver a proyectos</a>
     <p class="caso__rotulo">${esc(p.categoria)} · Proyecto académico · ${esc(p.catedra)}</p>
@@ -119,6 +122,8 @@ if (caso) {
     </div>
   </section>
   ${filaSiguiente(p, sig)}`;
+  /* Ficha del proyecto (tipo, rol y desafío): se inserta debajo del encabezado y corre hacia abajo lo que sigue */
+  if (p.caso) insertarFicha(p.caso);
   /* Arriba de todo: volver al proyecto anterior (el primero no tiene) */
   const ant = PROYECTOS[idx - 1];
   if (ant) caso.insertAdjacentHTML("afterbegin", `<div class="anterior-fila"><a class="siguiente siguiente--ant" href="proyecto.html?p=${ant.id}" data-nombre="${esc(ant.nombre)}" aria-label="Proyecto anterior: ${esc(ant.nombre)}">${FLECHA}Proyecto anterior</a></div>`);
@@ -180,7 +185,7 @@ if (carpeta && typeof CARPETA !== "undefined") {
     const url = `proyecto.html?p=${c.id}`;
     const imgs = $(".carpeta__imgs", panel), tit = $(".carpeta__titulo", panel), ver = $(".boton", panel);
     imgs.innerHTML = c.imgs.map((src, k) => `<a href="${url}" data-nombre="${esc(p.nombre)}" style="--k:${k}" tabindex="-1"><img src="assets/proyectos/${src}.webp" alt="${esc(p.nombre)} · imagen ${k + 1}"></a>`).join("");
-    tit.innerHTML = p.titulo.replace(/<br>/g, " ");
+    tit.textContent = (window.T || (x => x))(p.titulo.replace(/<br>/g, " "));
     if (animar) { tit.style.animation = "none"; tit.offsetWidth; tit.style.animation = ""; }
     ver.href = url; ver.dataset.nombre = p.nombre;
   };
@@ -205,6 +210,94 @@ function filaSiguiente(p, sig) {
 
 /* Nota de cátedra junto a "Siguiente proyecto" */
 function notaCatedra(p) { return p.nota ? `<p class="siguiente-nota">${esc(p.nota)}</p>` : ""; }
+
+/* ---------- Página del Bookzine: libro 3D + sumario + recorrido editorial ---------- */
+function casoBookzine(p, sig) {
+  const B = "assets/proyectos/bookzine/", pg = n => `${B}p${String(n).padStart(2, "0")}.webp`, mini = n => `${B}t/p${String(n).padStart(2, "0")}.webp`;
+  const pos = (x, y, w) => `style="--x:${x};--y:${y}${w ? ";--w:" + w : ""}"`;
+  /* Sumario: [número, título, autor, hojas abiertas para mostrar esa doble página, página de vista previa] */
+  const SUMARIO = [
+    ["01", "El espacio resistente de las letras", "Ale Firszt · Editorial", 1, 2],
+    ["07", "Principios fundamentales de la tipografía", "Stanley Morison", 3, 6],
+    ["18", "Contenido fotográfico", "Chema Madoz", 9, 18],
+    ["24", "Arca de Noé tipográfica", "Miscelánea de signos y glifos", 12, 23],
+    ["32", "Alicia en el país de las maravillas", "Lewis Carroll · Una merienda de locos", 16, 32]
+  ];
+  const DOBLES = [[5, 6, "Principios fundamentales de la tipografía"], [17, 18, "Chema Madoz"], [23, 24, "Arca de Noé tipográfica"], [25, 26, "Acentos diacríticos y símbolos monetarios"], [27, 28, "Accesorios de puntuación"], [31, 32, "Alicia en el país de las maravillas"], [35, 36, "Una merienda de locos"]];
+  const COLORES = [["Bordó", "#4E0832"], ["Violeta", "#672A7E"], ["Oliva", "#A59E3C"], ["Amarillo", "#FDE194"], ["Crema", "#FDF8DF"]];
+  return `
+  <section class="bg bz" aria-label="${p.nombre}">
+    <div class="bg__lienzo" style="--alto:330">
+      <h1 class="bg__el bg__t" ${pos(193, 76)}>BOOKZINE</h1>
+      <div class="bg__el bg__apps bz__apps" ${pos(1010, 75)}>
+        <img src="assets/figma/app-indesign.svg" alt="InDesign"><img src="assets/figma/app-illustrator.svg" alt="Illustrator"><img src="assets/figma/app-photoshop.svg" alt="Photoshop">
+      </div>
+      <p class="bg__el bg__p" ${pos(193, 167, 600)}>Revista de <b>tipografía, cultura y diseño</b>. Cuarenta páginas que recorren los principios de la tipografía, una miscelánea de signos, la fotografía de Chema Madoz y una merienda de locos en el país de las maravillas.</p>
+    </div>
+
+    <div class="bz__escena" id="bookzine3d" data-ruta="${B}t/" data-hd="${B}" tabindex="0" aria-label="Bookzine en 3D. Pasá las páginas con clic, arrastrando o con las flechas del teclado.">
+      <p class="bz__ayuda">Arrastrá la esquina o hacé clic para pasar de página</p>
+      <div class="bz__lienzo"></div>
+      <div class="bz__plano" aria-hidden="true"></div>
+      <div class="bz__ctrl">
+        <button type="button" data-bz="ant" aria-label="Página anterior">${FLECHA}</button>
+        <span class="bz__contador" aria-live="polite">Tapa</span>
+        <button type="button" data-bz="sig" aria-label="Página siguiente">${FLECHA}</button>
+        <input class="bz__barra" type="range" min="0" max="20" value="0" step="1" aria-label="Ir a la página">
+        <button type="button" class="bz__ampliar" data-bz="ampliar">Ampliar</button>
+      </div>
+    </div>
+
+    <div class="bz__bloque">
+      <h2 class="bg__t">SUMARIO</h2>
+      <ol class="bz__sumario">${SUMARIO.map(([n, t, a, hoja, prev]) => `
+        <li><button type="button" data-hoja="${hoja}" data-prev="${B}t/p${String(prev).padStart(2, "0")}.webp"><span class="bz__num">${n}</span><span class="bz__tit">${t}</span><span class="bz__aut">${a}</span>${FLECHA}</button></li>`).join("")}
+      </ol>
+      <img class="bz__preview" alt="" aria-hidden="true">
+    </div>
+
+    <div class="bz__recorrido">
+      <div class="bz__pista">
+        <div class="bz__intro"><h2 class="bg__t">DOBLE<br>PÁGINA</h2><p class="bg__p">Una grilla clásica que se rompe con ilustración, glifos a gran escala y la fotografía de Chema Madoz. Cada sección tiene su propio clima de color.</p></div>
+        ${DOBLES.map(([a, b, t]) => `<figure class="bz__doble"><div>${[a, b].map((n, k) => `<img src="${mini(n)}" data-hd="${pg(n)}" width="708" height="1000" alt="${t}, página ${k ? "derecha" : "izquierda"}" loading="lazy" decoding="async">`).join("")}</div><figcaption>${t}</figcaption></figure>`).join("")}
+      </div>
+    </div>
+
+    <div class="bz__grilla">
+      <div class="bz__grilla-txt">
+        <p class="bz__rotulo">Proceso</p>
+        <h2 class="bg__t">LA GRILLA</h2>
+        <p class="bg__p">Debajo de cada página hay una <b>grilla modular</b> que sostiene el hilo común entre secciones muy distintas. Arrastrá la línea para ver cómo se apoya el diseño sobre ella.</p>
+        <dl class="bz__specs">
+          <div><dt>Formato</dt><dd>A4 · doble página A3</dd></div>
+          <div><dt>Columnas</dt><dd>10 por página</dd></div>
+          <div><dt>Medianil</dt><dd>12 pt</dd></div>
+          <div><dt>Módulo</dt><dd>7P7p de alto, con línea de base</dd></div>
+          <div><dt>Márgenes</dt><dd>Sup. 4P8p · Inf. 5P10p · Ext. 4P8p · Lomo 2P4p</dd></div>
+        </dl>
+        <div class="bz__grilla-tabs" role="tablist" aria-label="Elegir doble página">${[[5, 6, "Principios"], [17, 18, "Chema Madoz"], [23, 24, "Arca de Noé"], [31, 32, "Alicia"]].map(([a, b, t], i) => `<button type="button" role="tab" aria-selected="${!i}" data-a="${mini(a)}" data-b="${mini(b)}">${t}</button>`).join("")}</div>
+        <button type="button" class="bz__medidas" data-hd="${B}grilla-medidas.webp">Ver la grilla con medidas ↗</button>
+      </div>
+      <div class="bz__comparar" style="--corte:55%">
+        <div class="bz__comparar-pags"><img src="${mini(5)}" width="708" height="1000" alt="Doble página del Bookzine, izquierda" loading="lazy" decoding="async"><img src="${mini(6)}" width="708" height="1000" alt="Doble página del Bookzine, derecha" loading="lazy" decoding="async"></div>
+        <img class="bz__comparar-grilla" src="${B}grilla.webp" width="2546" height="1800" alt="" aria-hidden="true" loading="lazy">
+        <input class="bz__comparar-barra" type="range" min="0" max="100" value="55" aria-label="Mostrar más o menos grilla">
+        <span class="bz__comparar-linea" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="bz__tapas">
+      <figure><img src="${pg(0)}" width="1273" height="1800" alt="Tapa del Bookzine" loading="lazy" decoding="async"><figcaption>Tapa</figcaption></figure>
+      <div class="bz__tapas-txt"><h2 class="bg__t">TAPA Y<br>CONTRATAPA</h2><p class="bg__p">El logotipo <b>dibujado a mano</b> sobre el bordó de la marca y, atrás, el espécimen de la tipografía que recorre toda la revista.</p></div>
+      <figure><img src="${pg(39)}" width="1273" height="1800" alt="Contratapa del Bookzine con el espécimen tipográfico" loading="lazy" decoding="async"><figcaption>Contratapa</figcaption></figure>
+    </div>
+
+    <div class="bz__paleta">${COLORES.map(([n, c]) => `<div style="--c:${c}"><span>${n}</span><small>${c}</small></div>`).join("")}</div>
+
+    <div class="bz__staff"><h2 class="bg__t">EQUIPO</h2><p class="bg__p"><b>Diseño editorial y maquetación:</b> Fred Cedeño y Valentina Alario.<br>Edición 2026 · FADU, UBA.</p></div>
+  </section>
+  ${filaSiguiente(p, sig)}`;
+}
 
 /* ---------- Página de Cruce Urbano (Figma Page 1 · Desktop - 5) ----------
    Tramos con medidas de Figma (lienzo) + imágenes al corte que ocupan todo el ancho (flujo normal) */
@@ -313,10 +406,8 @@ function casoJardin(p, sig) {
       <p class="bg__el bg__p" ${pos(195, 167, 585)}>Una app que <b>centraliza mapa, recorridos, agenda y fichas de las plantas</b>, con una capa lúdica de figuritas coleccionables para que la visita sea una experiencia. El diferencial, reducir el tiempo de búsqueda y la pérdida de actividades.</p>
     </div>
     <div class="jb__slides">${slides}</div>
-    <div class="jb__rol">
+    <div class="jb__rol jb__rol--solo">
       <div class="jb__rol-in">
-        <h2 class="bg__t">ROL DENTRO<br>DEL PROYECTO</h2>
-        <p class="bg__p"><b class="bl">Mi rol</b> en este proyecto fue <b>coordinar el equipo</b>, <b>realizar las ilustraciones</b> de toda la app, diseñar las <b>pantallas del onboarding, home, foro, figuras,</b> y <b>diseñar por completo la presentación</b>.</p>
         ${proto}
       </div>
     </div>
@@ -449,7 +540,7 @@ document.querySelectorAll(".cu__vid").forEach(fig => {
   const play = fig.querySelector(".cu__play"), barra = fig.querySelector(".cu__barra"), tiempo = fig.querySelector(".cu__tiempo"), mute = fig.querySelector(".cu__mute");
   let manual = false;                                   // si la persona pausa, no se reanuda sola al volver a verlo
   new IntersectionObserver(([e]) => { if (e.isIntersecting && !manual) v.play().catch(() => {}); else if (!e.isIntersecting) v.pause(); }, { threshold: .35 }).observe(fig);
-  const icono = () => { if (play) { play.innerHTML = v.paused ? I.play : I.pausa; play.setAttribute("aria-label", v.paused ? "Reproducir" : "Pausar"); } };
+  const icono = () => { if (play) { play.innerHTML = v.paused ? I.play : I.pausa; play.setAttribute("aria-label", window.T(v.paused ? "Reproducir" : "Pausar")); } };
   v.addEventListener("play", icono); v.addEventListener("pause", icono);
   if (play) play.addEventListener("click", () => { manual = !v.paused; v.paused ? v.play() : v.pause(); });
   if (barra) {
@@ -459,39 +550,77 @@ document.querySelectorAll(".cu__vid").forEach(fig => {
   }
   mute.addEventListener("click", () => {
     const activar = v.muted;
-    if (activar) document.querySelectorAll(".cu__vid").forEach(o => { const ov = o.querySelector("video"), ob = o.querySelector(".cu__mute"); if (ov !== v && !ov.muted) { ov.muted = true; ob.innerHTML = I.mudo; ob.setAttribute("aria-label", "Activar sonido"); } });
+    if (activar) document.querySelectorAll(".cu__vid").forEach(o => { const ov = o.querySelector("video"), ob = o.querySelector(".cu__mute"); if (ov !== v && !ov.muted) { ov.muted = true; ob.innerHTML = I.mudo; ob.setAttribute("aria-label", window.T("Activar sonido")); } });
     v.muted = !activar; if (activar) v.play().catch(() => {});
-    mute.innerHTML = activar ? I.sonido : I.mudo; mute.setAttribute("aria-label", activar ? "Silenciar" : "Activar sonido");
+    mute.innerHTML = activar ? I.sonido : I.mudo; mute.setAttribute("aria-label", window.T(activar ? "Silenciar" : "Activar sonido"));
   });
 });
 
 
 /* ---------- Visor: clic en una imagen del proyecto para verla completa ---------- */
-document.querySelectorAll(".cu img.cu__corte:not(.cu__manchas img), .cu img.bg__el, .cu .cu__fila img").forEach(im => {
+window.abrirVisor = (srcs, alt, volver) => {
+  const v = document.createElement("div"); v.className = "visor"; v.setAttribute("role", "dialog"); v.setAttribute("aria-label", alt || "Imagen ampliada");
+  v.innerHTML = `<div class="visor__imgs${srcs.length > 1 ? " visor__imgs--doble" : ""}">${srcs.map(s => `<img src="${s}" alt="">`).join("")}</div><button type="button" aria-label="Cerrar">✕</button>`;
+  const cerrar = () => { v.classList.remove("ver"); setTimeout(() => v.remove(), 250); removeEventListener("keydown", tecla); volver && volver.focus(); };
+  const tecla = e => { if (e.key === "Escape") cerrar(); };
+  v.addEventListener("click", cerrar); addEventListener("keydown", tecla);
+  document.body.appendChild(v); requestAnimationFrame(() => v.classList.add("ver")); v.querySelector("button").focus();
+};
+document.querySelectorAll(".cu img.cu__corte:not(.cu__manchas img), .cu img.bg__el, .cu .cu__fila img, .bz__tapas img").forEach(im => {
   im.classList.add("ampliable"); im.tabIndex = 0; im.setAttribute("role", "button");
-  const abrir = () => {
-    const v = document.createElement("div"); v.className = "visor"; v.setAttribute("role", "dialog"); v.setAttribute("aria-label", im.alt || "Imagen ampliada");
-    v.innerHTML = `<img src="${im.currentSrc || im.src}" alt="${esc(im.alt)}"><button type="button" aria-label="Cerrar">✕</button>`;
-    const cerrar = () => { v.classList.remove("ver"); setTimeout(() => v.remove(), 250); removeEventListener("keydown", tecla); im.focus(); };
-    const tecla = e => { if (e.key === "Escape") cerrar(); };
-    v.addEventListener("click", cerrar); addEventListener("keydown", tecla);
-    document.body.appendChild(v); requestAnimationFrame(() => v.classList.add("ver")); v.querySelector("button").focus();
-  };
+  const abrir = () => window.abrirVisor([im.currentSrc || im.src], im.alt, im);
   im.addEventListener("click", abrir); im.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrir(); } });
 });
-
-/* Raíz · Responsive: abre la web en una ventana con tamaño de celular */
-document.querySelectorAll("a[data-movil]").forEach(a => a.addEventListener("click", e => {
-  const w = window.open(a.href, "raizMovil", "popup=yes,width=390,height=844,left=" + Math.max(0, (screen.availWidth - 390) / 2) + ",top=40");
-  if (w) e.preventDefault();                                             // si el navegador bloquea la ventana, se abre normal en otra pestaña
-}));
-
-/* Cruce Urbano · celular del feed: se inclina en 3D siguiendo el mouse */
-document.querySelectorAll(".cu__feed-caja").forEach(caja => {
-  const im = caja.querySelector("img");
-  caja.addEventListener("pointermove", e => {
-    const r = caja.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-    im.style.transform = `rotateY(${x * 18}deg) rotateX(${-y * 14}deg) translateZ(30px)`;
-  });
-  caja.addEventListener("pointerleave", () => { im.style.transform = ""; });
+document.querySelectorAll(".bz__doble").forEach(f => {
+  f.classList.add("ampliable"); f.tabIndex = 0; f.setAttribute("role", "button");
+  const abrir = () => window.abrirVisor([...f.querySelectorAll("img")].map(i => i.dataset.hd || i.currentSrc || i.src), f.querySelector("figcaption").textContent, f);
+  f.addEventListener("click", abrir); f.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrir(); } });
 });
+
+/* ---------- Bookzine: sumario con vista previa que sigue al mouse y salto a la página en el libro 3D ---------- */
+document.querySelectorAll(".bz__bloque").forEach(blq => {
+  const prev = blq.querySelector(".bz__preview");
+  blq.querySelectorAll(".bz__sumario button").forEach(b => {
+    b.addEventListener("pointerenter", () => { prev.src = b.dataset.prev; prev.classList.add("ver"); });
+    b.addEventListener("pointerleave", () => prev.classList.remove("ver"));
+    b.addEventListener("click", () => {
+      const esc3d = document.getElementById("bookzine3d");
+      (window.lenis ? window.lenis.scrollTo(esc3d, { offset: -40, duration: 1.2 }) : esc3d.scrollIntoView({ behavior: "smooth", block: "center" }));
+      setTimeout(() => window.bookzineIr && window.bookzineIr(+b.dataset.hoja), 700);
+    });
+  });
+  blq.addEventListener("pointermove", e => { const r = blq.getBoundingClientRect(); prev.style.transform = `translate(${e.clientX - r.left + 28}px, ${e.clientY - r.top - 140}px) rotate(-4deg)`; });
+});
+
+/* ---------- Ficha del caso: se ubica en el lienzo a la altura indicada y desplaza todo lo que está debajo ---------- */
+function insertarFicha(c) {
+  const lienzo = document.querySelector("#caso .bg__lienzo"); if (!lienzo) return;
+  const ALTO = 230, num = (el, v) => parseFloat(el.style.getPropertyValue(v));
+  [...lienzo.children].forEach(el => {
+    const y = num(el, "--y"), h = num(el, "--h");
+    if (isNaN(y)) return;
+    if (y >= c.y) el.style.setProperty("--y", y + ALTO);
+    else if (!isNaN(h) && y + h > c.y) el.style.setProperty("--h", h + ALTO);          // fondos que cruzan la ficha se estiran
+  });
+  lienzo.style.setProperty("--alto", (num(lienzo, "--alto") || 6114) + ALTO);
+  const f = document.createElement("dl"); f.className = "bg__el ficha" + (c.rol ? "" : " ficha--dos"); f.style.setProperty("--y", c.y + 30);
+  f.innerHTML = `<div><dt>Proyecto</dt><dd>${esc(c.tipo)}</dd></div>${c.rol ? `<div><dt>Mi rol</dt><dd>${esc(c.rol)}</dd></div>` : ""}<div><dt>Desafío</dt><dd>${esc(c.desafio)}</dd></div>`;
+  /* En mobile queda en el orden de lectura: justo después del último elemento del encabezado (sin contar fondos) */
+  const enc = [...lienzo.children].filter(el => !el.classList.contains("bg__fondo") && num(el, "--y") < c.y).pop();
+  if (enc) enc.after(f); else lienzo.prepend(f);
+}
+
+/* ---------- Bookzine · la grilla: comparador arrastrable y cambio de doble página ---------- */
+document.querySelectorAll(".bz__grilla").forEach(g => {
+  const cmp = g.querySelector(".bz__comparar"), barra = g.querySelector(".bz__comparar-barra"), pags = g.querySelectorAll(".bz__comparar-pags img");
+  barra.addEventListener("input", () => cmp.style.setProperty("--corte", barra.value + "%"));
+  g.querySelectorAll(".bz__grilla-tabs button").forEach(b => b.addEventListener("click", () => {
+    pags[0].src = b.dataset.a; pags[1].src = b.dataset.b;
+    g.querySelectorAll(".bz__grilla-tabs button").forEach(o => o.setAttribute("aria-selected", String(o === b)));
+  }));
+  const m = g.querySelector(".bz__medidas");
+  m.addEventListener("click", () => window.abrirVisor([m.dataset.hd], "Grilla del Bookzine con medidas", m));
+});
+
+/* ---------- Idioma: si se eligió inglés, se traduce todo lo que se dibujó ---------- */
+window.traducir && window.traducir();

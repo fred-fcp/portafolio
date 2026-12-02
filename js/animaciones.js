@@ -10,6 +10,7 @@
   let lenis = null;
   if (window.Lenis && !reducir) {
     lenis = new Lenis({ duration: 1.15, easing: t => 1 - Math.pow(1 - t, 4), smoothWheel: true });
+    window.lenis = lenis;
     if (hayGsap) {
       gsap.registerPlugin(ScrollTrigger);
       lenis.on("scroll", ScrollTrigger.update);
@@ -118,7 +119,7 @@
     conTitulos.forEach(t => t.closest(".revelar")?.classList.add("visible"));
     document.fonts.ready.then(() => {
       conTitulos.forEach(t => {
-        const s = SplitText.create(t, { type: "chars", mask: "chars" });
+        const s = SplitText.create(t, { type: "words,chars", mask: "chars", wordsClass: "palabra" });   // las palabras no se parten al pasar de línea
         gsap.from(s.chars, {
           yPercent: 110, rotation: () => gsap.utils.random(-12, 12), duration: .45, ease: "steps(4)",
           stagger: .025, scrollTrigger: { trigger: t, start: "top 88%", end: "bottom top", toggleActions: "restart none restart none" }
@@ -158,11 +159,34 @@
     gsap.fromTo(el, { autoAlpha: 0, x: -90, rotationY: -38, rotationZ: -6, transformPerspective: 1100 },
       { autoAlpha: 1, x: 0, rotationY: 0, rotationZ: 0, duration: 1.3, ease: "power3.out", scrollTrigger: { trigger: el, ...repetir } });
   });
+  /* Bookzine: dobles páginas en recorrido horizontal (la sección queda fija mientras avanzan) */
+  const pista = document.querySelector(".bz__pista");
+  if (pista) gsap.matchMedia().add("(min-width: 901px)", () => {
+    const largo = () => pista.scrollWidth - innerWidth;
+    gsap.to(pista, { x: () => -largo(), ease: "none", scrollTrigger: { trigger: ".bz__recorrido", pin: true, start: "top top", end: () => "+=" + largo(), scrub: .8, invalidateOnRefresh: true } });
+  });
+  gsap.utils.toArray(".bz__sumario li, .bz__paleta > div").forEach((el, i) => {
+    gsap.fromTo(el, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: .8, delay: (i % 5) * .07, ease: "power3.out", scrollTrigger: { trigger: el, ...repetir } });
+  });
+  gsap.utils.toArray(".bz__tapas figure").forEach((el, i) => {
+    gsap.fromTo(el, { autoAlpha: 0, y: 90, rotation: i ? 6 : -6 }, { autoAlpha: 1, y: 0, rotation: i ? 2 : -2, duration: 1.2, ease: "power3.out", scrollTrigger: { trigger: el, ...repetir } });
+  });
+  /* Responsive Rule: al cambiar el ancho de la ventana (rotar el celular, achicar el navegador) se recalcula todo
+     lo que depende del ancho, con una espera de 200 ms, sin recargar la página */
+  let anchoPrevio = innerWidth, espera;
+  addEventListener("resize", () => {
+    clearTimeout(espera);
+    espera = setTimeout(() => {
+      const cruzo = (anchoPrevio <= 900) !== (innerWidth <= 900); anchoPrevio = innerWidth;
+      ScrollTrigger.refresh();
+      if (cruzo) dispatchEvent(new CustomEvent("cambio-de-vista", { detail: { movil: innerWidth <= 900 } }));
+    }, 200);
+  }, { passive: true });
   /* Las imágenes cargan tarde: recalcular dónde empieza cada animación cuando terminan de cargar */
   let recalculo;
   const recalcular = () => { clearTimeout(recalculo); recalculo = setTimeout(() => ScrollTrigger.refresh(), 200); };
   addEventListener("load", recalcular);
-  document.querySelectorAll(".bg img").forEach(im => { if (!im.complete) im.addEventListener("load", recalcular, { once: true }); });
+  document.querySelectorAll(".bg img:not([height])").forEach(im => { if (!im.complete) im.addEventListener("load", recalcular, { once: true }); });   // las que ya tienen medidas no mueven nada
   /* Bloques de proyectos de la home: se destapan de abajo hacia arriba */
   gsap.utils.toArray(".bloque-proyecto").forEach(el => {
     gsap.fromTo(el, { clipPath: "inset(18% 0% 0% 0%)", y: 50, autoAlpha: 0 },
