@@ -13,7 +13,7 @@ $("#cabecera").outerHTML = `
       <svg width="26" height="26" viewBox="0 0 28 28" fill="none"><path d="M4 9h20M4 19h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
     <nav class="menu" id="menu">
       <a href="index.html#proyectos">Proyectos</a>
-      <a class="f-poppins" href="${CONTACTO.cv}" data-cv>cv</a>
+      <a class="f-poppins" href="${window.IDIOMA === "en" ? CONTACTO.cvEn : CONTACTO.cv}" target="_blank" rel="noopener" data-cv>cv</a>
       <a href="${CONTACTO.behance}" target="_blank" rel="noopener">Behance</a>
       <a href="index.html#sobre-mi">Sobre mí</a>
       <a class="boton boton--naranja" href="index.html#contacto" data-hover="¿Estás listo?">Escribime</a>
@@ -37,7 +37,7 @@ $("#pie").outerHTML = `
       <div><h4>Navegación</h4><ul>
         <li><a href="index.html#proyectos">Proyectos</a></li>
         <li><a href="index.html#sobre-mi">Sobre mí</a></li>
-        <li><a href="${CONTACTO.cv}" data-cv>cv</a></li>
+        <li><a href="${window.IDIOMA === "en" ? CONTACTO.cvEn : CONTACTO.cv}" target="_blank" rel="noopener" data-cv>cv</a></li>
         <li><a href="${CONTACTO.behance}" target="_blank" rel="noopener">Behance</a></li></ul></div>
       <div><h4>Contacto</h4><ul>
         <li><a href="mailto:${CONTACTO.mail}">${CONTACTO.mail}</a></li>
@@ -130,7 +130,7 @@ if (caso) {
 }
 
 /* ---------- Links de CV ---------- */
-document.querySelectorAll("[data-cv]").forEach(a => { if (CONTACTO.cv !== "#") a.download = ""; });
+/* El CV se abre en una pestaña nueva (desde ahí se puede ver o descargar) */
 
 /* ---------- Transición con cortina al abrir un proyecto ---------- */
 const cortina = $(".cortina");

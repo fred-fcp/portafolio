@@ -14,7 +14,8 @@ const CONTACTO = {
   behance: "https://www.behance.net/fredfrcedeno",
   linkedin: "https://www.linkedin.com/in/fred-cede%C3%B1o",
   linkedinNombre: "Fred Cedeño",
-  cv: "#"         //
+  cv: "assets/cv/CV-Fred-Cedeno-Disenador-Grafico.pdf",
+  cvEn: "assets/cv/Resume-Fred-Cedeno-Graphic-Designer.pdf"
 };
 
 const CATEDRA = "Diseño Gráfico III · Cátedra Belluccia · FADU, UBA · 2026";
@@ -47,7 +48,7 @@ const PROYECTOS = [
   },
   {
     id: "raiz",
-    caso: {"tipo": "Proyecto individual · Académico", "rol": "Diseño y desarrollo completo, arquitectura de la información, interfaz, biblioteca UI de componentes y versión responsive.", "desafio": "Crear una web moderna y actual para un oficio tradicional, dejando atrás la estética anticuada del taller de restauración.", "y": 150},
+    caso: {"tipo": "Proyecto individual · Académico", "rol": "Diseño UX/UI completo, arquitectura de la información, interfaz, biblioteca UI de componentes y versión responsive.", "desafio": "Crear una web moderna y actual para un oficio tradicional, dejando atrás la estética anticuada del taller de restauración.", "y": 150},
     nota: "Este fue un proyecto realizado para la materia de Diseño Gráfico Nivel III - Cátedra Belluccia 2026",
         portadas: [[R + "raiz/hero-raiz.mp4", "center"]],
     nombre: "Raíz",

@@ -62,7 +62,7 @@
     "Bombón lavanda y miel": "Lavender & honey bonbon", "Caja sabor pistacho intense": "Intense pistachio box", "Bombón pistacho intense": "Intense pistachio bonbon",
     "Dieline desplegado de la caja": "Unfolded box dieline", "Afiche de Bombón Gala en la vidriera del supermercado": "Bombón Gala poster in a supermarket window",
     "Persona eligiendo Bombón Gala en la heladera": "Shopper picking Bombón Gala from the freezer",
-    "Diseño y desarrollo completo, arquitectura de la información, interfaz, biblioteca UI de componentes y versión responsive.": "Full design and development, information architecture, interface, UI component library and responsive version.",
+    "Diseño UX/UI completo, arquitectura de la información, interfaz, biblioteca UI de componentes y versión responsive.": "Full UX/UI design, information architecture, interface, UI component library and responsive version.",
     "Crear una web moderna y actual para un oficio tradicional, dejando atrás la estética anticuada del taller de restauración.": "Building a modern, up-to-date website for a traditional craft, leaving behind the dated look of the restoration workshop.",
     "La restauración de piezas históricas hoy pide un enfoque moderno.": "Restoring historic pieces today calls for a modern approach.",
     "El cliente quería dejar atrás la imagen del taller de los 90": "The client wanted to leave behind the image of the 90s workshop",
