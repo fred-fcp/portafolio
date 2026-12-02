@@ -8,6 +8,23 @@
   if (window.IDIOMA === "en") document.documentElement.lang = "en";
 
   const EN = {
+    "PROCESO": "PROCESS",
+    "Logo": "Logo",
+    "Vía pública": "Out-of-home",
+    "Packaging": "Packaging",
+    "El logo nació a mano, con bocetos en lápiz buscando una letra cruda, de pared. La pasé a digital y la fui ajustando hasta una forma más redonda y pesada, que se lee a distancia en vía pública y funciona animada. La primera versión del chupete, con fondo claro, se perdía en la calle; el azul profundo le dio el contraste que necesitaba.": "The logo was born by hand, with pencil sketches looking for a raw, wall-painted letter. I took it digital and refined it into a rounder, heavier shape that reads from a distance outdoors and works animated. The first street-sign version, on a light background, got lost on the street; the deep blue gave it the contrast it needed.",
+    "Arranqué el logo en lápiz, sobre grilla, y probé una versión más caligráfica que resultó demasiado decorativa. La primera caja, rosa con etiqueta azul, se veía de supermercado y no de gourmet, el fondo crema y el bordó le dieron el tono premium que buscaba.": "I started the logo in pencil on a grid and tried a more calligraphic version that turned out too decorative. The first box, pink with a blue label, looked like a supermarket product rather than a gourmet one: the cream background and burgundy gave it the premium tone I was after.",
+    "Boceto a pincel 1": "Brush sketch 1",
+    "Boceto a pincel 2": "Brush sketch 2",
+    "Boceto a pincel 3": "Brush sketch 3",
+    "Primera versión digital": "First digital version",
+    "Logo final": "Final logo",
+    "Chupete descartado": "Discarded street sign",
+    "Chupete final": "Final street sign",
+    "Boceto en lápiz sobre grilla": "Pencil sketch on a grid",
+    "Prueba caligráfica en tinta": "Calligraphic ink test",
+    "Caja descartada": "Discarded box",
+    "Caja final": "Final box",
     "Ver completo": "Full view", "Acercar": "Zoom in", "Alejar": "Zoom out", "Ajustar a la pantalla": "Fit to screen", "Cronograma completo de Cruce Urbano": "Full Cruce Urbano schedule", "Rueda del mouse o pellizco para hacer zoom · arrastrá para moverte": "Mouse wheel or pinch to zoom · drag to move around",
     "Web de Raíz en un celular": "Raíz website on a phone", "Web de Raíz en versión celular": "Raíz website, mobile version",
     "Así se ve Raíz en un celular. Podés recorrerla y hacer scroll adentro del teléfono.": "This is Raíz on a phone. You can browse it and scroll inside the phone.",

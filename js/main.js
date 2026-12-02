@@ -209,6 +209,19 @@ function filaSiguiente(p, sig) {
 }
 
 /* Nota de cátedra junto a "Siguiente proyecto" */
+function procesoBloque(p) {
+  const pr = p.evolucion; if (!pr) return "";
+  return `<section class="proceso" aria-labelledby="proceso-t">
+    <div class="proceso__cab"><h2 class="proceso__t" id="proceso-t">PROCESO</h2><p class="proceso__p">${esc(pr.texto)}</p></div>
+    ${pr.grupos.map(([nombre, items, modo]) => `<div class="proceso__grupo${modo === "simple" ? " es-simple" : ""}">
+      <h3 class="proceso__sub">${esc(nombre)}</h3>
+      <ol class="proceso__tira" style="--n:${items.length}">${items.map(([src, pie, tipo = ""], i) => `<li class="proceso__paso${tipo.includes("final") ? " es-final" : ""}">
+        <figure><div class="proceso__marco${tipo.includes("foto") ? " es-foto" : ""}"><img src="${src}" alt="${esc(pie)}" loading="lazy"></div>${modo === "simple" ? "" : `
+        <figcaption><span>${String(i + 1).padStart(2, "0")}</span>${esc(pie)}</figcaption>`}</figure></li>`).join("")}</ol>
+    </div>`).join("")}
+  </section>`;
+}
+
 function notaCatedra(p) { return p.nota ? `<p class="siguiente-nota">${esc(p.nota)}</p>` : ""; }
 
 /* ---------- Página del Bookzine: libro 3D + sumario + recorrido editorial ---------- */
@@ -377,6 +390,7 @@ function casoCruce(p, sig) {
     </div>
     ${corte("merch", "Merch de Cruce Urbano: remera, gorra, tote bag, skate y más")}
   </section>
+  ${procesoBloque(p)}
   ${filaSiguiente(p, sig)}`;
 }
 
@@ -505,6 +519,7 @@ function casoBombon(p, sig) {
       </div>
     </div>
   </section>
+  ${procesoBloque(p)}
   ${filaSiguiente(p, sig)}`;
 }
 
@@ -565,7 +580,7 @@ window.abrirVisor = (srcs, alt, volver) => {
   v.addEventListener("click", cerrar); addEventListener("keydown", tecla);
   document.body.appendChild(v); requestAnimationFrame(() => v.classList.add("ver")); v.querySelector("button").focus();
 };
-document.querySelectorAll(".cu img.cu__corte:not(.cu__manchas img), .cu img.bg__el, .cu .cu__fila img, .bz__tapas img").forEach(im => {
+document.querySelectorAll(".cu img.cu__corte:not(.cu__manchas img), .cu img.bg__el, .cu .cu__fila img, .bz__tapas img, .proceso__grupo:not(.es-simple) img").forEach(im => {
   im.classList.add("ampliable"); im.tabIndex = 0; im.setAttribute("role", "button");
   const abrir = () => window.abrirVisor([im.currentSrc || im.src], im.alt, im);
   im.addEventListener("click", abrir); im.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrir(); } });

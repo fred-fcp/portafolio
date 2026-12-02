@@ -25,6 +25,13 @@ const PROYECTOS = [
   {
     id: "bombon-gala",
     caso: {"tipo": "Proyecto individual · Académico", "desafio": "Lograr un envase premium que se diferencie del resto en la góndola de frío y justifique su lugar en el sector gourmet.", "y": 560},
+    evolucion: {
+      texto: "Arranqué el logo en lápiz, sobre grilla, y probé una versión más caligráfica que resultó demasiado decorativa. La primera caja, rosa con etiqueta azul, se veía de supermercado y no de gourmet, el fondo crema y el bordó le dieron el tono premium que buscaba.",
+      grupos: [
+        ["Logo", [[R + "bombon/proceso/logo-boceto.webp", "Boceto en lápiz del logo de Bombón Gala"], [R + "bombon/proceso/logo-tinta.webp", "Prueba caligráfica del logo de Bombón Gala"], [R + "bombon/logo-gala.svg", "Logo final de Bombón Gala", "final"]], "simple"],
+        ["Packaging", [[R + "bombon/proceso/caja-descartada.webp", "Caja descartada"], [R + "bombon/proceso/caja-final.webp", "Caja final", "final"]]]
+      ]
+    },
     nota: "Este fue un proyecto realizado para la materia de Diseño Gráfico Nivel III - Cátedra Belluccia 2026",
         caja3d: { ruta: R + "caja3d/", medidas: [240, 160, 40] }, /* troquel: frente 240×160 mm, profundidad 40 mm */
     portadas: [[R + "bombon-gala-portada.webp", "center 72%"], [R + "bombon-afiche.webp", "center 30%"]],
@@ -95,6 +102,13 @@ const PROYECTOS = [
   {
     id: "cruce-urbano",
     caso: {"tipo": "Proyecto individual · Académico", "desafio": "Construir un sistema de 12 piezas que transmita el espíritu urbano del evento y genere impacto a primera vista.", "y": 330},
+    evolucion: {
+      texto: "El logo nació a mano, con bocetos en lápiz buscando una letra cruda, de pared. La pasé a digital y la fui ajustando hasta una forma más redonda y pesada, que se lee a distancia en vía pública y funciona animada. La primera versión del chupete, con fondo claro, se perdía en la calle; el azul profundo le dio el contraste que necesitaba.",
+      grupos: [
+        ["Logo", [[R + "cruce/proceso/logo-boceto-1.webp", "Boceto del logo de Cruce Urbano 1"], [R + "cruce/proceso/logo-boceto-2.webp", "Boceto del logo de Cruce Urbano 2"], [R + "cruce/proceso/logo-boceto-3.webp", "Boceto del logo de Cruce Urbano 3"], [R + "cruce/proceso/logo-antiguo.webp", "Primera versión digital del logo de Cruce Urbano"], [R + "cruce/proceso/logo-antes.webp", "Segunda versión digital del logo de Cruce Urbano"], [R + "cruce/proceso/logo-final.webp", "Logo final de Cruce Urbano", "final"]], "simple"],
+        ["Vía pública", [[R + "cruce/proceso/chupete-viejo.webp", "Chupete descartado", "foto"], [R + "cruce/chupete.webp", "Chupete final", "foto final"]]]
+      ]
+    },
     nota: "Este fue un proyecto realizado para la materia de Diseño Gráfico Nivel III - Cátedra Belluccia 2026",
         portadas: [[R + "cruce-urbano-portada.webp", "center 35%"], [R + "cruce-colectivo.webp", "center"], [R + "cruce-merch.webp", "center 45%"], [R + "cruce-mupi.webp", "center 40%"]],
     nombre: "Cruce Urbano",
