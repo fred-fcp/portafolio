@@ -71,7 +71,7 @@ const PROYECTOS = [
   },
   {
     id: "jardin-botanico",
-    caso: {"tipo": "Proyecto grupal · Estudio Prisma · Académico", "rol": "Coordiné al equipo, hice todas las ilustraciones de la app, diseñé las pantallas de onboarding, home, foro y figuritas, y la presentación completa.", "desafio": "Coordinar un equipo grande y llegar a un diseño cohesivo, consistente y totalmente responsive.", "y": 300},
+    caso: {"tipo": "Proyecto grupal · Estudio Prisma · Académico", "rol": "Coordiné al equipo, hice todas las ilustraciones de la app, diseñé las pantallas de onboarding, home, foro y figuritas, y la presentación completa.", "desafio": "Coordinar un equipo de 4 personas y llegar a un diseño cohesivo, consistente y totalmente funcional.", "y": 300},
     nota: "Este fue un proyecto realizado para la materia de Diseño Gráfico Nivel III - Cátedra Belluccia 2026",
         portadas: [[R + "jardin-botanico-portada.webp", "center 40%"], [R + "jardin-07.webp", "center"], [R + "jardin-12.webp", "center"]],
     nombre: "Jardín Botánico",

@@ -276,7 +276,6 @@ function casoBookzine(p, sig) {
           <div><dt>Márgenes</dt><dd>Sup. 4P8p · Inf. 5P10p · Ext. 4P8p · Lomo 2P4p</dd></div>
         </dl>
         <div class="bz__grilla-tabs" role="tablist" aria-label="Elegir doble página">${[[5, 6, "Principios"], [17, 18, "Chema Madoz"], [23, 24, "Arca de Noé"], [31, 32, "Alicia"]].map(([a, b, t], i) => `<button type="button" role="tab" aria-selected="${!i}" data-a="${mini(a)}" data-b="${mini(b)}">${t}</button>`).join("")}</div>
-        <button type="button" class="bz__medidas" data-hd="${B}grilla-medidas.webp">Ver la grilla con medidas ↗</button>
       </div>
       <div class="bz__comparar" style="--corte:55%">
         <div class="bz__comparar-pags"><img src="${mini(5)}" width="708" height="1000" alt="Doble página del Bookzine, izquierda" loading="lazy" decoding="async"><img src="${mini(6)}" width="708" height="1000" alt="Doble página del Bookzine, derecha" loading="lazy" decoding="async"></div>
@@ -322,8 +321,8 @@ function casoCruce(p, sig) {
   <section class="bg cu" aria-label="${p.nombre}">
     <div class="bg__lienzo" style="--alto:397">
       <h1 class="bg__el bg__t cu__titulo" ${pos(193, 76)}>EVENTO EFÍMERO<br>CRUCE URBANO</h1>
-      <div class="bg__el bg__apps cu__apps" ${pos(928, 75)}>
-        <img src="assets/figma/app-illustrator.svg" alt="Illustrator"><img src="assets/figma/app-photoshop.svg" alt="Photoshop"><img src="assets/figma/app-figma.svg" alt="Figma"><img src="assets/figma/app-claude.svg" alt="Claude">
+      <div class="bg__el bg__apps cu__apps" ${pos(851, 75)}>
+        <img src="assets/figma/app-illustrator.svg" alt="Illustrator"><img src="assets/figma/app-photoshop.svg" alt="Photoshop"><img src="assets/figma/app-after-effects.svg" alt="After Effects"><img src="assets/figma/app-figma.svg" alt="Figma"><img src="assets/figma/app-claude.svg" alt="Claude">
       </div>
       <p class="bg__el bg__p" ${pos(193, 214, 471)}>Sistema gráfico audaz y callejero para un torneo de básquet 3x3, skate y fútbol urbano en Villa Crespo, del 14 al 16 de noviembre.</p>
     </div>
@@ -339,7 +338,7 @@ function casoCruce(p, sig) {
       <h2 class="bg__el bg__t" ${pos(193, 79)}>Desplegable + Aficheta</h2>
       <p class="bg__el bg__p" ${pos(193, 166)}>Formato A2</p>
       <div class="bg__el cu__desplegable" id="desplegable3d" style="--y:216;--h:900" data-frente="${B}cronograma.webp" data-dorso="${B}afiche.webp" role="img" aria-label="Desplegable de Cruce Urbano en 3D: se pliega y despliega, y se puede girar arrastrando">
-        <div class="cu__controles"><button type="button" data-accion="plegar">Plegar</button><label class="cu__pliegue"><span class="sr">Plegado del desplegable</span><input type="range" min="0" max="100" value="0" step="1"></label><button type="button" data-accion="desplegar">Desplegar</button><button type="button" data-accion="afiche">Ver afiche</button></div>
+        <div class="cu__controles"><button type="button" data-accion="plegar">Plegar</button><label class="cu__pliegue"><span class="sr">Plegado del desplegable</span><input type="range" min="0" max="100" value="0" step="1"></label><button type="button" data-accion="desplegar">Desplegar</button><button type="button" data-accion="afiche">Ver afiche</button><button type="button" class="cu__completo" data-zoom="${B}cronograma-hd.webp">Ver completo</button></div>
       </div>
     </div>
     ${corte("afiche-calle", "Afiche de Cruce Urbano pegado en la calle junto a una cancha")}
@@ -618,9 +617,89 @@ document.querySelectorAll(".bz__grilla").forEach(g => {
     pags[0].src = b.dataset.a; pags[1].src = b.dataset.b;
     g.querySelectorAll(".bz__grilla-tabs button").forEach(o => o.setAttribute("aria-selected", String(o === b)));
   }));
-  const m = g.querySelector(".bz__medidas");
-  m.addEventListener("click", () => window.abrirVisor([m.dataset.hd], "Grilla del Bookzine con medidas", m));
 });
+
+/* ---------- Raíz · Responsive: la web real dentro de un celular (390 × 844), navegable ---------- */
+document.querySelectorAll("a[data-movil]").forEach(a => a.addEventListener("click", e => {
+  e.preventDefault();
+  const T = window.T || (x => x);
+  const v = document.createElement("div"); v.className = "movil-visor"; v.setAttribute("role", "dialog"); v.setAttribute("aria-label", T("Web de Raíz en un celular"));
+  v.innerHTML = `<div class="movil-visor__tel"><span class="movil-visor__isla" aria-hidden="true"></span><iframe src="${a.href}" title="${T("Web de Raíz en versión celular")}"></iframe></div>
+    <div class="movil-visor__info"><p>${T("Así se ve Raíz en un celular. Podés recorrerla y hacer scroll adentro del teléfono.")}</p><a href="${a.href}" target="_blank" rel="noopener">${T("Abrir en una pestaña nueva")} ↗</a></div>
+    <button type="button" class="movil-visor__cerrar" aria-label="${T("Cerrar")}">✕</button>`;
+  const ajustar = () => v.style.setProperty("--k", Math.min(1, (innerHeight * .86) / 868, (innerWidth * .9) / 414));
+  const tecla = ev => { if (ev.key === "Escape") cerrar(); };
+  const cerrar = () => { v.classList.remove("ver"); setTimeout(() => v.remove(), 250); removeEventListener("keydown", tecla); removeEventListener("resize", ajustar); document.documentElement.style.overflow = ""; window.lenis && window.lenis.start(); a.focus(); };
+  v.addEventListener("click", ev => { if (ev.target === v || ev.target.closest(".movil-visor__cerrar")) cerrar(); });
+  addEventListener("keydown", tecla); addEventListener("resize", ajustar); ajustar();
+  document.documentElement.style.overflow = "hidden"; window.lenis && window.lenis.stop();
+  document.body.appendChild(v); requestAnimationFrame(() => v.classList.add("ver")); v.querySelector(".movil-visor__cerrar").focus();
+}));
+
+/* ---------- Cruce Urbano · celular del feed: se inclina en 3D siguiendo el mouse ---------- */
+document.querySelectorAll(".cu__feed-caja").forEach(caja => {
+  const im = caja.querySelector("img");
+  caja.addEventListener("pointermove", e => {
+    const r = caja.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    im.style.transform = `rotateY(${x * 18}deg) rotateX(${-y * 14}deg) translateZ(30px)`;
+  });
+  caja.addEventListener("pointerleave", () => { im.style.transform = ""; });
+});
+
+/* ---------- Visor con zoom: rueda o pellizco para acercar, arrastrar para moverse ---------- */
+window.abrirZoom = (src, titulo, volver) => {
+  const T = window.T || (x => x);
+  const v = document.createElement("div"); v.className = "zoom-visor"; v.setAttribute("role", "dialog"); v.setAttribute("aria-label", titulo);
+  v.innerHTML = `<div class="zoom-visor__lienzo"><img src="${src}" alt="${titulo}" draggable="false"></div>
+    <div class="zoom-visor__ctrl"><button type="button" data-z="-" aria-label="${T("Alejar")}">−</button><button type="button" data-z="0" aria-label="${T("Ajustar a la pantalla")}">⤢</button><button type="button" data-z="+" aria-label="${T("Acercar")}">+</button></div>
+    <p class="zoom-visor__ayuda">${T("Rueda del mouse o pellizco para hacer zoom · arrastrá para moverte")}</p>
+    <button type="button" class="zoom-visor__cerrar" aria-label="${T("Cerrar")}">✕</button>`;
+  const lz = v.querySelector(".zoom-visor__lienzo"), im = v.querySelector("img");
+  let k = 1, base = 1, x = 0, y = 0;
+  const pintar = () => { im.style.transform = `translate(${x}px, ${y}px) scale(${k * base})`; };
+  const encajar = () => {
+    if (!im.naturalWidth) return;
+    const W = lz.clientWidth, H = lz.clientHeight;
+    base = Math.min(W / im.naturalWidth, H / im.naturalHeight) * 0.94; k = 1;
+    x = (W - im.naturalWidth * base) / 2; y = (H - im.naturalHeight * base) / 2; pintar();
+  };
+  const zoom = (f, cx = lz.clientWidth / 2, cy = lz.clientHeight / 2) => {
+    const nk = Math.max(1, Math.min(16, k * f)), r = nk / k;
+    if (nk === 1) return encajar();
+    x = cx - (cx - x) * r; y = cy - (cy - y) * r; k = nk; pintar();
+  };
+  im.addEventListener("load", encajar);
+  lz.addEventListener("wheel", e => { e.preventDefault(); const b = lz.getBoundingClientRect(); zoom(e.deltaY < 0 ? 1.18 : 1 / 1.18, e.clientX - b.left, e.clientY - b.top); }, { passive: false });
+  const dedos = new Map(); let d0 = 0;
+  lz.addEventListener("pointerdown", e => { lz.setPointerCapture(e.pointerId); dedos.set(e.pointerId, [e.clientX, e.clientY]); });
+  lz.addEventListener("pointermove", e => {
+    if (!dedos.has(e.pointerId)) return;
+    const [px, py] = dedos.get(e.pointerId); dedos.set(e.pointerId, [e.clientX, e.clientY]);
+    if (dedos.size === 2) {
+      const [a, b] = [...dedos.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]), r = lz.getBoundingClientRect();
+      if (d0) zoom(d / d0, (a[0] + b[0]) / 2 - r.left, (a[1] + b[1]) / 2 - r.top);
+      d0 = d;
+    } else { x += e.clientX - px; y += e.clientY - py; pintar(); }
+  });
+  const fin = e => { dedos.delete(e.pointerId); if (dedos.size < 2) d0 = 0; };
+  lz.addEventListener("pointerup", fin); lz.addEventListener("pointercancel", fin);
+  lz.addEventListener("dblclick", e => { const b = lz.getBoundingClientRect(); k > 1.5 ? encajar() : zoom(3, e.clientX - b.left, e.clientY - b.top); });
+  v.querySelectorAll("[data-z]").forEach(b => b.addEventListener("click", () => b.dataset.z === "0" ? encajar() : zoom(b.dataset.z === "+" ? 1.5 : 1 / 1.5)));
+  const tecla = e => { if (e.key === "Escape") cerrar(); if (e.key === "+" || e.key === "=") zoom(1.3); if (e.key === "-") zoom(1 / 1.3); };
+  const cerrar = () => {
+    v.classList.remove("ver"); setTimeout(() => v.remove(), 250);
+    removeEventListener("keydown", tecla); removeEventListener("resize", encajar);
+    document.documentElement.style.overflow = ""; window.lenis && window.lenis.start(); volver && volver.focus();
+  };
+  v.querySelector(".zoom-visor__cerrar").addEventListener("click", cerrar);
+  addEventListener("keydown", tecla); addEventListener("resize", encajar);
+  document.documentElement.style.overflow = "hidden"; window.lenis && window.lenis.stop();
+  document.body.appendChild(v); requestAnimationFrame(() => { v.classList.add("ver"); encajar(); });
+};
+document.querySelectorAll("[data-zoom]").forEach(b => b.addEventListener("click", e => {
+  e.stopPropagation();
+  window.abrirZoom(b.dataset.zoom, (window.T || (x => x))("Cronograma completo de Cruce Urbano"), b);
+}));
 
 /* ---------- Idioma: si se eligió inglés, se traduce todo lo que se dibujó ---------- */
 window.traducir && window.traducir();
