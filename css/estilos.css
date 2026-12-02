@@ -379,7 +379,7 @@ img.bg__el, .bg__caja3d { height: calc(var(--h) * var(--u)); object-fit: contain
 .bg__apps img { width: calc(67 * var(--u)); height: calc(66 * var(--u)); margin-right: calc(13 * var(--u)); }
 .bg__apps .bg__gemini { width: calc(68 * var(--u)); height: calc(68 * var(--u)); margin: calc(4 * var(--u)) 0 0 calc(-4 * var(--u)); }
 .bg__bloque .bg__t { margin-bottom: calc(23 * var(--u)); }
-.bg__fila { display: flex; align-items: flex-start; gap: calc(13 * var(--u)); }
+.bg__fila { display: flex; align-items: flex-start; gap: calc(44 * var(--u)); }   /* mismo aire que «Variantes de sabor» */
 .bg__fila .bg__t { text-align: right; }
 .bg__fila--var { gap: 0; }
 .bg__fila--var .bg__t { white-space: normal; text-align: left; margin-top: calc(-12 * var(--u)); }
@@ -807,3 +807,15 @@ img.bg__el.cu__device { max-width: none; object-fit: contain; z-index: 2; }
 .jb__rol--solo .jb__rol-in { display: flex; justify-content: center; padding: calc(56 * var(--u)) 0; }
 .jb__rol--solo .jb__boton { margin: 0; }
 @media (max-width: 900px) { .ficha--dos { grid-template-columns: 1fr; } .jb__rol--solo .jb__rol-in { padding: 36px 24px; } }
+
+/* Mobile: todos los íconos de programas del mismo tamaño que en Bombón Gala */
+@media (max-width: 900px) {
+  .bg__apps img, .rz__apps img, .rz__apps img + img, .jb__apps img, .cu__apps img, .bz__apps img { width: 48px !important; height: 48px !important; flex: none; margin: 0 10px 0 0 !important; }
+}
+
+/* Gemini: su SVG trae margen y sombra alrededor del cuadrado (cuadrado = 60 de 68 px),
+   así que se agranda en esa proporción para que el cuadrado mida lo mismo que los otros íconos */
+.bg__apps .bg__gemini, .rz__apps .rz__gemini { width: calc(76 * var(--u)); height: calc(76 * var(--u)); margin: 0 0 0 calc(-4.5 * var(--u)); }
+@media (max-width: 900px) {
+  .bg__apps img.bg__gemini, .rz__apps img.rz__gemini { width: 54px !important; height: 54px !important; margin: 0 0 0 -3px !important; }
+}

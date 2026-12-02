@@ -146,6 +146,6 @@ const HOME_PROYECTOS = [
   { id: "bombon-gala", solapa: "PACKAGING", titulo: "Diseño de Packaging para góndola de supermercado", ancho: 390, alto: 741, top: 588, fondo: "#D9D9D9", boton: "naranja" },
   { id: "raiz", solapa: "WEB", titulo: "Diseño Web para una academia de restauración de muebles", ancho: 461, alto: 730, top: 563, fondo: "#D9D9D9", boton: "naranja" },
   { id: "jardin-botanico", solapa: "UX / UI", titulo: "Diseño de aplicación para el Jardín Botánico de Bs.Aires", ancho: 508, alto: 736, top: 597, fondo: "#D9D9D9", boton: "naranja" },
-  { id: "cruce-urbano", solapa: "SISTEMA GRÁFICO", titulo: "Diseño de sistema gráfico para evento efímero", ancho: 447, alto: 658, top: 509, fondo: "#FF7800", boton: "negro" },
+  { id: "cruce-urbano", solapa: "SISTEMA GRÁFICO", titulo: "Diseño de sistema gráfico para evento efímero", ancho: 447, alto: 658, top: 509, fondo: "#FF7800", boton: "naranja" },
   { id: "bookzine", solapa: "EDITORIAL", titulo: "Diseño editorial Bookzine", ancho: 330, alto: 658, top: 509, fondo: "#4E0832", boton: "naranja" }
 ];
